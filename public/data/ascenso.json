@@ -2,7 +2,7 @@
  "_nota": "Liga de Ascenso (Liasce). Se actualiza A MANO con lo que publica Liasce. En cada serie, 'a' es el de arriba (abre de local) y 'b' el de abajo (cierra de local). Marcadores: null = por jugar. 'pasa' = 'a' o 'b' cuando la serie se define (si hace falta penales u otro criterio, se pone a mano).",
  "torneo": "Apertura 2026",
  "actualizado": "22/11/26 ",
- "fase": "Semifinales · ida",
+ "fase": "Semifinales · vuelta",
  "equipos": {
   "guadalupe": {
    "nombre": "Guadalupe FC",
@@ -75,8 +75,8 @@
     "fecha": "2026-11-22T11:00:00-06:00",
     "estadio": "Estadio Eliécer Pérez C.",
     "tv": "TDMAX",
-    "ga": null,
-    "gb": null
+    "ga": 1,
+    "gb": 2
    },
    "vuelta": {
     "fecha": null,
@@ -96,8 +96,8 @@
     "fecha": "2026-11-23T18:00:00-06:00",
     "estadio": "Estadio Carlos Alvarado",
     "tv": "TDMAX",
-    "ga": null,
-    "gb": null
+    "ga": 0,
+    "gb": 0
    },
    "vuelta": {
     "fecha": null,
