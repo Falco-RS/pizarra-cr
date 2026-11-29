@@ -1113,8 +1113,9 @@ function sortEvents(L) {
 const COMP = { 'Concacaf Central American Cup': 'Copa Centroamericana', 'CONCACAF Champions Cup': 'Copa de Campeones Concacaf' };
 function renderLive() {
   const el = document.getElementById('live');
-  // los playoffs de Ascenso salen en la franja solo en Inicio (y en su propia pestaña)
-  const okComp = x => x.comp === 'La Sele' ? ['inicio', 'sele'].includes(S.view) : x.comp !== 'Liga de Ascenso' || S.view === 'inicio';
+  // la franja de partidos en vivo sale solo en Inicio (y los de la Sele también en su pestaña),
+  // para que en Tabla, Estadísticas, Disciplina, Copa, etc. no tape el contenido en el celular
+  const okComp = x => S.view === 'inicio' || (x.comp === 'La Sele' && S.view === 'sele');
   const now = LIVE.filter(x => x.started && !x.finished && okComp(x));
   const soon = LIVE.filter(x => !x.started && okComp(x) && x.comp !== 'Liga de Ascenso');
   if (!now.length && !soon.length) { el.hidden = true; syncBoard(); return; }
