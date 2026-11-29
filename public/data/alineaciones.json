@@ -5475,5 +5475,1030 @@
    ],
    "dt": "Amarini Villatoro"
   }
+ },
+ "1320528120": {
+  "home": {
+   "fuente": "redes de Sporting",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "L. Moreira"
+     }
+    ],
+    [
+     {
+      "n": 5,
+      "name": "A. Soto"
+     },
+     {
+      "n": 3,
+      "name": "K. Espinoza"
+     },
+     {
+      "n": 33,
+      "name": "E. Pastrana"
+     },
+     {
+      "n": 27,
+      "name": "A. Chévez"
+     }
+    ],
+    [
+     {
+      "n": 22,
+      "name": "D. Salas"
+     },
+     {
+      "n": 10,
+      "name": "A. López"
+     }
+    ],
+    [
+     {
+      "n": 28,
+      "name": "J. Navarro"
+     },
+     {
+      "n": 21,
+      "name": "M. Ureña"
+     },
+     {
+      "n": 7,
+      "name": "J. M. Pinto"
+     }
+    ],
+    [
+     {
+      "n": 11,
+      "name": "R. Carballo"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 23,
+     "name": "L. Moreira"
+    },
+    {
+     "n": 3,
+     "name": "K. Espinoza"
+    },
+    {
+     "n": 27,
+     "name": "A. Chévez"
+    },
+    {
+     "n": 10,
+     "name": "A. López"
+    },
+    {
+     "n": 5,
+     "name": "A. Soto"
+    },
+    {
+     "n": 33,
+     "name": "E. Pastrana"
+    },
+    {
+     "n": 22,
+     "name": "D. Salas"
+    },
+    {
+     "n": 28,
+     "name": "J. Navarro"
+    },
+    {
+     "n": 21,
+     "name": "M. Ureña"
+    },
+    {
+     "n": 7,
+     "name": "J. M. Pinto"
+    },
+    {
+     "n": 11,
+     "name": "R. Carballo"
+    }
+   ],
+   "subs": [
+    {
+     "name": "R. Leal"
+    },
+    {
+     "name": "I. Gómez"
+    },
+    {
+     "name": "J. Carlo Batista"
+    },
+    {
+     "name": "G. Leiva"
+    },
+    {
+     "name": "D. Colindres"
+    },
+    {
+     "name": "J. Hernández"
+    },
+    {
+     "name": "R. Ramírez"
+    },
+    {
+     "name": "J. Méndez"
+    },
+    {
+     "name": "M. George"
+    },
+    {
+     "name": "Y. Salinas"
+    }
+   ],
+   "dt": "Andrés Carevic"
+  }
+ },
+ "1320527269": {
+  "home": {
+   "fuente": "redes de Saprissa",
+   "formation": "4-3-3",
+   "rows": [
+    [
+     {
+      "n": 40,
+      "name": "A. Madriz"
+     }
+    ],
+    [
+     {
+      "n": 17,
+      "name": "G. Taylor"
+     },
+     {
+      "n": 4,
+      "name": "K. Waston"
+     },
+     {
+      "n": 21,
+      "name": "F. Escobar"
+     },
+     {
+      "n": 5,
+      "name": "J. Mora"
+     }
+    ],
+    [
+     {
+      "n": 50,
+      "name": "M. Elizondo"
+     },
+     {
+      "n": 20,
+      "name": "M. Torres"
+     },
+     {
+      "n": 26,
+      "name": "A. Soto"
+     }
+    ],
+    [
+     {
+      "n": 23,
+      "name": "L. Paradela"
+     },
+     {
+      "n": 7,
+      "name": "N. Williams"
+     },
+     {
+      "n": 28,
+      "name": "G. Torres"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 40,
+     "name": "A. Madriz"
+    },
+    {
+     "n": 17,
+     "name": "G. Taylor"
+    },
+    {
+     "n": 5,
+     "name": "J. Mora"
+    },
+    {
+     "n": 21,
+     "name": "F. Escobar"
+    },
+    {
+     "n": 4,
+     "name": "K. Waston"
+    },
+    {
+     "n": 50,
+     "name": "M. Elizondo"
+    },
+    {
+     "n": 23,
+     "name": "L. Paradela"
+    },
+    {
+     "n": 20,
+     "name": "M. Torres"
+    },
+    {
+     "n": 28,
+     "name": "G. Torres"
+    },
+    {
+     "n": 26,
+     "name": "A. Soto"
+    },
+    {
+     "n": 7,
+     "name": "N. Williams"
+    }
+   ],
+   "subs": [
+    {
+     "name": "M. Álvarez"
+    },
+    {
+     "name": "D. Sequeira"
+    },
+    {
+     "name": "S. Taylor"
+    },
+    {
+     "name": "D. Guzmán"
+    },
+    {
+     "name": "S. Garro"
+    },
+    {
+     "name": "S. Padilla"
+    },
+    {
+     "name": "S. Acuña"
+    },
+    {
+     "name": "P. Arboine"
+    },
+    {
+     "name": "K. Arboine"
+    },
+    {
+     "name": "A. Rodríguez"
+    }
+   ]
+  },
+  "away": {
+   "fuente": "redes de Inter San Carlos",
+   "formation": "4-3-3",
+   "rows": [
+    [
+     {
+      "n": 1,
+      "name": "A. Cruz"
+     }
+    ],
+    [
+     {
+      "n": 19,
+      "name": "J. L. Pérez"
+     },
+     {
+      "n": 42,
+      "name": "W. González"
+     },
+     {
+      "n": 13,
+      "name": "A. Rodríguez"
+     },
+     {
+      "n": 67,
+      "name": "C. Martínez"
+     }
+    ],
+    [
+     {
+      "n": 14,
+      "name": "K. Porras"
+     },
+     {
+      "n": 8,
+      "name": "W. Azofeifa"
+     },
+     {
+      "n": 7,
+      "name": "Y. Villán"
+     }
+    ],
+    [
+     {
+      "n": 50,
+      "name": "R. Vega"
+     },
+     {
+      "n": 9,
+      "name": "E. Torres"
+     },
+     {
+      "n": 10,
+      "name": "J. Campbell"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 1,
+     "name": "A. Cruz"
+    },
+    {
+     "n": 19,
+     "name": "J. L. Pérez"
+    },
+    {
+     "n": 42,
+     "name": "W. González"
+    },
+    {
+     "n": 13,
+     "name": "A. Rodríguez"
+    },
+    {
+     "n": 67,
+     "name": "C. Martínez"
+    },
+    {
+     "n": 14,
+     "name": "K. Porras"
+    },
+    {
+     "n": 8,
+     "name": "W. Azofeifa"
+    },
+    {
+     "n": 7,
+     "name": "Y. Villán"
+    },
+    {
+     "n": 50,
+     "name": "R. Vega"
+    },
+    {
+     "n": 10,
+     "name": "J. Campbell"
+    },
+    {
+     "n": 9,
+     "name": "E. Torres"
+    }
+   ],
+   "subs": [
+    {
+     "n": 30,
+     "name": "Monreal"
+    },
+    {
+     "n": 4,
+     "name": "Ramos"
+    },
+    {
+     "n": 7,
+     "name": "Castro"
+    },
+    {
+     "n": 79,
+     "name": "Bolaños"
+    },
+    {
+     "n": 40,
+     "name": "Y. Leal"
+    },
+    {
+     "n": 6,
+     "name": "Casanova"
+    },
+    {
+     "n": 12,
+     "name": "O. Leal"
+    },
+    {
+     "n": 5,
+     "name": "Mendoza"
+    },
+    {
+     "n": 11,
+     "name": "Chirino"
+    },
+    {
+     "n": 31,
+     "name": "Alemán"
+    }
+   ],
+   "dt": "Douglas Sequeira"
+  }
+ },
+ "1320526418": {
+  "home": {
+   "fuente": "redes de San Carlos",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "J.D. Vega"
+     }
+    ],
+    [
+     {
+      "n": 22,
+      "name": "J.C. Agüero"
+     },
+     {
+      "n": 16,
+      "name": "G. Castillo"
+     },
+     {
+      "n": 6,
+      "name": "Y. Piedra",
+      "c": true
+     },
+     {
+      "n": 17,
+      "name": "J. Evans"
+     }
+    ],
+    [
+     {
+      "n": 8,
+      "name": "E. Hernández"
+     },
+     {
+      "n": 10,
+      "name": "K. Cerdas"
+     }
+    ],
+    [
+     {
+      "n": 2,
+      "name": "J. Valverde"
+     },
+     {
+      "n": 7,
+      "name": "A. Guevara"
+     },
+     {
+      "n": 18,
+      "name": "J. Aguilar"
+     }
+    ],
+    [
+     {
+      "n": 88,
+      "name": "R. Vidal"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 23,
+     "name": "J.D. Vega"
+    },
+    {
+     "n": 2,
+     "name": "J. Valverde"
+    },
+    {
+     "n": 6,
+     "name": "Y. Piedra",
+     "c": true
+    },
+    {
+     "n": 7,
+     "name": "A. Guevara"
+    },
+    {
+     "n": 8,
+     "name": "E. Hernández"
+    },
+    {
+     "n": 10,
+     "name": "K. Cerdas"
+    },
+    {
+     "n": 16,
+     "name": "G. Castillo"
+    },
+    {
+     "n": 17,
+     "name": "J. Evans"
+    },
+    {
+     "n": 18,
+     "name": "J. Aguilar"
+    },
+    {
+     "n": 22,
+     "name": "J.C. Agüero"
+    },
+    {
+     "n": 88,
+     "name": "R. Vidal"
+    }
+   ],
+   "subs": [
+    {
+     "n": 77,
+     "name": "J. Vega"
+    },
+    {
+     "n": 4,
+     "name": "P. Fonseca"
+    },
+    {
+     "n": 5,
+     "name": "C. Martínez"
+    },
+    {
+     "n": 9,
+     "name": "B. Martínez"
+    },
+    {
+     "n": 11,
+     "name": "R. Córdoba"
+    },
+    {
+     "n": 20,
+     "name": "C. Agualimpia"
+    },
+    {
+     "n": 21,
+     "name": "J. Venegas"
+    },
+    {
+     "n": 24,
+     "name": "J. Rivera"
+    },
+    {
+     "n": 27,
+     "name": "D. Masís"
+    },
+    {
+     "n": 30,
+     "name": "P. Agüero"
+    }
+   ],
+   "dt": "Walter Centeno"
+  },
+  "away": {
+   "fuente": "redes de Alajuelense",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "W. Ortega"
+     }
+    ],
+    [
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "n": 3,
+      "name": "G. González",
+      "c": true
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 5,
+      "name": "C. Borges"
+     },
+     {
+      "n": 24,
+      "name": "A. Salazar"
+     }
+    ],
+    [
+     {
+      "n": 34,
+      "name": "C. Pérez"
+     },
+     {
+      "n": 39,
+      "name": "E. Cruz"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "R. Cisneros"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 23,
+     "name": "W. Ortega"
+    },
+    {
+     "n": 28,
+     "name": "Y. Sosa"
+    },
+    {
+     "n": 3,
+     "name": "G. González",
+     "c": true
+    },
+    {
+     "n": 21,
+     "name": "Y. Molina"
+    },
+    {
+     "n": 42,
+     "name": "J. P. Ruiz"
+    },
+    {
+     "n": 34,
+     "name": "C. Pérez"
+    },
+    {
+     "n": 24,
+     "name": "A. Salazar"
+    },
+    {
+     "n": 5,
+     "name": "C. Borges"
+    },
+    {
+     "n": 39,
+     "name": "E. Cruz"
+    },
+    {
+     "n": 99,
+     "name": "K. Michel"
+    },
+    {
+     "n": 18,
+     "name": "R. Cisneros"
+    }
+   ],
+   "subs": [
+    {
+     "n": 1,
+     "name": "B. Mora"
+    },
+    {
+     "n": 2,
+     "name": "D. Paz"
+    },
+    {
+     "n": 7,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 9,
+     "name": "A. Zaldívar"
+    },
+    {
+     "n": 11,
+     "name": "L. Díaz"
+    },
+    {
+     "n": 15,
+     "name": "F. Samadian"
+    },
+    {
+     "n": 26,
+     "name": "F. Piñar"
+    },
+    {
+     "n": 29,
+     "name": "D. Aguilar"
+    },
+    {
+     "n": 35,
+     "name": "R. Parkins"
+    },
+    {
+     "n": 10,
+     "name": "J. P. Añor"
+    }
+   ]
+  }
+ },
+ "1320524716": {
+  "home": {
+   "fuente": "redes de Cartaginés",
+   "formation": "4-4-2",
+   "rows": [
+    [
+     {
+      "n": 1,
+      "name": "K. Briceño",
+      "c": true
+     }
+    ],
+    [
+     {
+      "n": 20,
+      "name": "D. Mesén"
+     },
+     {
+      "n": 2,
+      "name": "R. Cordero"
+     },
+     {
+      "n": 12,
+      "name": "J. Quirós"
+     },
+     {
+      "n": 17,
+      "name": "Y. López"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "M. Morán"
+     },
+     {
+      "n": 15,
+      "name": "L. Flores"
+     },
+     {
+      "n": 31,
+      "name": "G. Morera"
+     },
+     {
+      "n": 39,
+      "name": "M. Villalobos"
+     }
+    ],
+    [
+     {
+      "n": 9,
+      "name": "J. González"
+     },
+     {
+      "n": 22,
+      "name": "A. Hernández"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 1,
+     "name": "K. Briceño",
+     "c": true
+    },
+    {
+     "n": 2,
+     "name": "R. Cordero"
+    },
+    {
+     "n": 7,
+     "name": "M. Morán"
+    },
+    {
+     "n": 9,
+     "name": "J. González"
+    },
+    {
+     "n": 12,
+     "name": "J. Quirós"
+    },
+    {
+     "n": 15,
+     "name": "L. Flores"
+    },
+    {
+     "n": 17,
+     "name": "Y. López"
+    },
+    {
+     "n": 20,
+     "name": "D. Mesén"
+    },
+    {
+     "n": 22,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 31,
+     "name": "G. Morera"
+    },
+    {
+     "n": 39,
+     "name": "M. Villalobos"
+    }
+   ],
+   "subs": [
+    {
+     "n": 34,
+     "name": "D. Hidalgo"
+    },
+    {
+     "n": 4,
+     "name": "L. Olivas"
+    },
+    {
+     "n": 21,
+     "name": "J. Cortés"
+    },
+    {
+     "n": 19,
+     "name": "D. González"
+    },
+    {
+     "n": 18,
+     "name": "C. Barahona"
+    },
+    {
+     "n": 6,
+     "name": "C. Montero"
+    },
+    {
+     "n": 30,
+     "name": "A. Mora"
+    },
+    {
+     "n": 8,
+     "name": "D. López"
+    },
+    {
+     "n": 16,
+     "name": "G. Castro"
+    },
+    {
+     "n": 13,
+     "name": "J. Gaete"
+    }
+   ]
+  },
+  "away": {
+   "fuente": "redes de Pérez Zeledón",
+   "formation": "4-4-2",
+   "rows": [
+    [
+     {
+      "n": 99,
+      "name": "M. Ajú"
+     }
+    ],
+    [
+     {
+      "n": 4,
+      "name": "R. Rodríguez"
+     },
+     {
+      "n": 28,
+      "name": "M. Núñez"
+     },
+     {
+      "n": 12,
+      "name": "M. Aguilar"
+     },
+     {
+      "n": 5,
+      "name": "W. Fernández"
+     }
+    ],
+    [
+     {
+      "n": 3,
+      "name": "K. McLean"
+     },
+     {
+      "n": 23,
+      "name": "J. Aguirre",
+      "c": true
+     },
+     {
+      "n": 15,
+      "name": "A. Porras"
+     },
+     {
+      "n": 62,
+      "name": "A. Amador"
+     }
+    ],
+    [
+     {
+      "n": 9,
+      "name": "J. Alvarado"
+     },
+     {
+      "n": 8,
+      "name": "E. Marín"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 99,
+     "name": "M. Ajú"
+    },
+    {
+     "n": 4,
+     "name": "R. Rodríguez"
+    },
+    {
+     "n": 3,
+     "name": "K. McLean"
+    },
+    {
+     "n": 5,
+     "name": "W. Fernández"
+    },
+    {
+     "n": 12,
+     "name": "M. Aguilar"
+    },
+    {
+     "n": 28,
+     "name": "M. Núñez"
+    },
+    {
+     "n": 8,
+     "name": "E. Marín"
+    },
+    {
+     "n": 23,
+     "name": "J. Aguirre",
+     "c": true
+    },
+    {
+     "n": 15,
+     "name": "A. Porras"
+    },
+    {
+     "n": 62,
+     "name": "A. Amador"
+    },
+    {
+     "n": 9,
+     "name": "J. Alvarado"
+    }
+   ],
+   "subs": [
+    {
+     "name": "B. Segura"
+    },
+    {
+     "name": "D. Muñoz"
+    },
+    {
+     "name": "K. Carvajal"
+    },
+    {
+     "name": "K. Ríos"
+    },
+    {
+     "name": "A. Fallas"
+    },
+    {
+     "name": "K. González"
+    },
+    {
+     "name": "K. Guzmán"
+    },
+    {
+     "name": "W. Rentería"
+    },
+    {
+     "name": "B. Sequeira"
+    },
+    {
+     "name": "J. Pablo Córdoba"
+    }
+   ],
+   "dt": "Ronald Gómez"
+  }
  }
 }
