@@ -23,7 +23,8 @@ MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'no
 h12 = k.hour % 12 or 12; ap = 'a. m.' if k.hour < 12 else 'p. m.'
 sub = f"{DIAS[k.weekday()]} {k.day} {MES[k.month-1]} · {h12}:{k.minute:02d} {ap} · Jornada {m['r']} · {E.get(H['name'], '')}"
 
-played = sorted([x for x in D['matches'] if x.get('hs') is not None and x['d'] < m['d']], key=lambda x: x['d'])
+MESA = D.get('mesa') or {}
+played = sorted([({**x, 'hs': MESA[str(x['id'])]['hs'], 'as': MESA[str(x['id'])]['as']} if str(x['id']) in MESA else x) for x in D['matches'] if x.get('hs') is not None and x['d'] < m['d']], key=lambda x: x['d'])
 def info(tid):
     r = [0, 0, 0]; loc = [0, 0, 0]; vis = [0, 0, 0]; gf = ga = 0; f = ''
     ms = [x for x in played if tid in (x['h'], x['a'])]
