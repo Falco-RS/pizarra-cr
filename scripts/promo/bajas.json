@@ -140,8 +140,53 @@
   "local": {
    "suspendidos": [
     "Bancy Hernández"
+   ],
+   "capilla": [
+    "J. M. Azofeifa"
    ]
   },
-  "visita": {}
+  "visita": {
+   "capilla": [
+    "J. L. Pérez"
+   ]
+  }
+ },
+ "1320526418": {
+  "local": {
+   "capilla": [
+    "Y. Piedra",
+    "J. Venegas",
+    "R. Córdoba"
+   ]
+  },
+  "visita": {
+   "capilla": [
+    "R. Wilson"
+   ]
+  }
+ },
+ "1320524716": {
+  "local": {
+   "capilla": [
+    "R. Cordero",
+    "A. Hernández",
+    "G. Morera"
+   ]
+  },
+  "visita": {
+   "capilla": [
+    "W. Fernández",
+    "L. Hernández"
+   ]
+  }
+ },
+ "1320528120": {
+  "local": {},
+  "visita": {
+   "capilla": [
+    "J. Hadden",
+    "R. Cole"
+   ]
+  }
  }
 }
