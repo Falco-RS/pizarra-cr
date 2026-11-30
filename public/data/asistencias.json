@@ -1,17 +1,17 @@
 {
  "_nota": "Asistidores oficiales de UNAFUT. Se actualiza A MANO al final de cada jornada. Solo jugadores con 3 o más. equipo = nombre como sale en la página.",
- "jornada": 17,
+ "jornada": 18,
  "minimo": 3,
  "lista": [
   {
    "jugador": "Luis Paradela",
    "equipo": "Saprissa",
-   "a": 8
+   "a": 9
   },
   {
    "jugador": "Mariano Torres",
    "equipo": "Saprissa",
-   "a": 6
+   "a": 8
   },
   {
    "jugador": "Manuel Morán",
@@ -84,5 +84,5 @@
    "a": 3
   }
  ],
- "actualizado": "24/11/26"
+ "actualizado": "30/11/26"
 }
