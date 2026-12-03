@@ -6647,5 +6647,323 @@
    ],
    "dt": "Ronald Gómez"
   }
+ },
+ "1402496440": {
+  "home": {
+   "fuente": "redes de Cartaginés",
+   "formation": "4-4-2",
+   "rows": [
+    [
+     {
+      "n": 1,
+      "name": "K. Briceño",
+      "c": true
+     }
+    ],
+    [
+     {
+      "n": 2,
+      "name": "R. Cordero"
+     },
+     {
+      "n": 4,
+      "name": "L. Olivas"
+     },
+     {
+      "n": 12,
+      "name": "J. Quirós"
+     },
+     {
+      "n": 18,
+      "name": "C. Barahona"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "M. Morán"
+     },
+     {
+      "n": 15,
+      "name": "L. Flores"
+     },
+     {
+      "n": 31,
+      "name": "M. Morera"
+     },
+     {
+      "n": 39,
+      "name": "M. Villalobos"
+     }
+    ],
+    [
+     {
+      "n": 9,
+      "name": "J. González"
+     },
+     {
+      "n": 22,
+      "name": "A. Hernández"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 1,
+     "name": "K. Briceño",
+     "c": true
+    },
+    {
+     "n": 2,
+     "name": "R. Cordero"
+    },
+    {
+     "n": 4,
+     "name": "L. Olivas"
+    },
+    {
+     "n": 7,
+     "name": "M. Morán"
+    },
+    {
+     "n": 9,
+     "name": "J. González"
+    },
+    {
+     "n": 12,
+     "name": "J. Quirós"
+    },
+    {
+     "n": 15,
+     "name": "L. Flores"
+    },
+    {
+     "n": 18,
+     "name": "C. Barahona"
+    },
+    {
+     "n": 22,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 31,
+     "name": "M. Morera"
+    },
+    {
+     "n": 39,
+     "name": "M. Villalobos"
+    }
+   ],
+   "subs": [
+    {
+     "n": 33,
+     "name": "C. Moya"
+    },
+    {
+     "n": 34,
+     "name": "D. Hidalgo"
+    },
+    {
+     "n": 21,
+     "name": "J. Cortés"
+    },
+    {
+     "n": 17,
+     "name": "Y. López"
+    },
+    {
+     "n": 19,
+     "name": "D. González"
+    },
+    {
+     "n": 8,
+     "name": "D. López"
+    },
+    {
+     "n": 26,
+     "name": "B. Alfaro"
+    },
+    {
+     "n": 27,
+     "name": "J. Mora"
+    },
+    {
+     "n": 30,
+     "name": "A. Mora"
+    },
+    {
+     "n": 13,
+     "name": "J. Gaete"
+    },
+    {
+     "n": 16,
+     "name": "G. Castro"
+    },
+    {
+     "n": 6,
+     "name": "C. Montero"
+    }
+   ]
+  },
+  "away": {
+   "fuente": "redes de Alajuelense",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 1,
+      "name": "B. Mora"
+     }
+    ],
+    [
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "n": 3,
+      "name": "G. González",
+      "c": true
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 5,
+      "name": "C. Borges"
+     },
+     {
+      "n": 14,
+      "name": "R. Wilson"
+     }
+    ],
+    [
+     {
+      "n": 34,
+      "name": "C. Pérez"
+     },
+     {
+      "n": 11,
+      "name": "L. Díaz"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "R. Cisneros"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 1,
+     "name": "B. Mora"
+    },
+    {
+     "n": 3,
+     "name": "G. González",
+     "c": true
+    },
+    {
+     "n": 5,
+     "name": "C. Borges"
+    },
+    {
+     "n": 11,
+     "name": "L. Díaz"
+    },
+    {
+     "n": 14,
+     "name": "R. Wilson"
+    },
+    {
+     "n": 18,
+     "name": "R. Cisneros"
+    },
+    {
+     "n": 21,
+     "name": "Y. Molina"
+    },
+    {
+     "n": 28,
+     "name": "Y. Sosa"
+    },
+    {
+     "n": 34,
+     "name": "C. Pérez"
+    },
+    {
+     "n": 42,
+     "name": "J. P. Ruiz"
+    },
+    {
+     "n": 99,
+     "name": "K. Michel"
+    }
+   ],
+   "subs": [
+    {
+     "n": 40,
+     "name": "Velásquez"
+    },
+    {
+     "n": 59,
+     "name": "Núñez"
+    },
+    {
+     "n": 2,
+     "name": "Paz"
+    },
+    {
+     "n": 7,
+     "name": "Hernández"
+    },
+    {
+     "n": 10,
+     "name": "Añor"
+    },
+    {
+     "n": 15,
+     "name": "Samadian"
+    },
+    {
+     "n": 22,
+     "name": "Matarrita"
+    },
+    {
+     "n": 24,
+     "name": "Salazar"
+    },
+    {
+     "n": 26,
+     "name": "Piñar"
+    },
+    {
+     "n": 35,
+     "name": "Parkins"
+    },
+    {
+     "n": 36,
+     "name": "Badilla"
+    },
+    {
+     "n": 39,
+     "name": "Cruz"
+    }
+   ]
+  }
  }
 }
