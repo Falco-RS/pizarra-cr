@@ -67,6 +67,6 @@ const D=__DATA__;
 const p=document.getElementById('p');
 const place=(L,side,top)=>{const rows=L.rows;rows.forEach((row,i)=>{const t=rows.length===1?.5:i/(rows.length-1);const y=top?7+t*37:93-t*37;
  row.forEach((pl,j)=>{const d=document.createElement('div');d.className='pl '+side;d.style.left=((j+1)/(row.length+1)*100)+'%';d.style.top=y+'%';
- const nm=pl.name.split(' ').slice(-1)[0];d.innerHTML='<b>'+pl.n+'</b><span>'+nm+(pl.c?' (C)':'')+'</span>';p.appendChild(d);});});};
+ const nm=pl.short||pl.name.split(' ').slice(-1)[0];d.innerHTML='<b>'+pl.n+'</b><span>'+nm+(pl.c?' (C)':'')+'</span>';p.appendChild(d);});});};
 place(D.home,'h',true);place(D.away,'a',false);
 </script>

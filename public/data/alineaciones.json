@@ -7283,5 +7283,295 @@
     }
    ]
   }
+ },
+ "1407136943": {
+  "home": {
+   "fuente": "redes de Alajuelense",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "W. Ortega"
+     }
+    ],
+    [
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "n": 3,
+      "name": "G. González",
+      "c": true
+     },
+     {
+      "n": 26,
+      "name": "F. Piñar"
+     }
+    ],
+    [
+     {
+      "n": 14,
+      "name": "R. Wilson"
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 11,
+      "name": "L. Díaz"
+     },
+     {
+      "n": 34,
+      "name": "C. Pérez"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     }
+    ],
+    [
+     {
+      "n": 9,
+      "name": "A. Zaldívar"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 3,
+     "name": "G. González",
+     "c": true
+    },
+    {
+     "n": 9,
+     "name": "A. Zaldívar"
+    },
+    {
+     "n": 11,
+     "name": "L. Díaz"
+    },
+    {
+     "n": 14,
+     "name": "R. Wilson"
+    },
+    {
+     "n": 21,
+     "name": "Y. Molina"
+    },
+    {
+     "n": 23,
+     "name": "W. Ortega"
+    },
+    {
+     "n": 26,
+     "name": "F. Piñar"
+    },
+    {
+     "n": 28,
+     "name": "Y. Sosa"
+    },
+    {
+     "n": 34,
+     "name": "C. Pérez"
+    },
+    {
+     "n": 42,
+     "name": "J. P. Ruiz"
+    },
+    {
+     "n": 99,
+     "name": "K. Michel"
+    }
+   ],
+   "subs": [
+    {
+     "n": 1,
+     "name": "B. Mora"
+    },
+    {
+     "n": 32,
+     "name": "L. Unmuth"
+    },
+    {
+     "n": 7,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 18,
+     "name": "R. Cisneros"
+    },
+    {
+     "n": 22,
+     "name": "R. Matarrita"
+    },
+    {
+     "n": 15,
+     "name": "F. Samadian"
+    },
+    {
+     "n": 36,
+     "name": "I. Badilla"
+    },
+    {
+     "n": 29,
+     "name": "D. Aguilar"
+    },
+    {
+     "n": 35,
+     "name": "R. Parkins"
+    },
+    {
+     "n": 10,
+     "name": "J. P. Añor"
+    }
+   ]
+  },
+  "away": {
+   "fuente": "redes de Saprissa",
+   "formation": "4-3-3",
+   "rows": [
+    [
+     {
+      "n": 40,
+      "name": "A. Madriz"
+     }
+    ],
+    [
+     {
+      "n": 5,
+      "name": "J. Mora"
+     },
+     {
+      "n": 21,
+      "name": "F. Escobar"
+     },
+     {
+      "n": 4,
+      "name": "K. Waston"
+     },
+     {
+      "n": 17,
+      "name": "G. Taylor"
+     }
+    ],
+    [
+     {
+      "n": 26,
+      "name": "A. Soto"
+     },
+     {
+      "n": 25,
+      "name": "S. Acuña"
+     },
+     {
+      "n": 20,
+      "name": "M. Torres"
+     }
+    ],
+    [
+     {
+      "n": 23,
+      "name": "L. Paradela"
+     },
+     {
+      "n": 7,
+      "name": "N. Williams"
+     },
+     {
+      "n": 28,
+      "name": "G. Torres"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 4,
+     "name": "K. Waston"
+    },
+    {
+     "n": 5,
+     "name": "J. Mora"
+    },
+    {
+     "n": 7,
+     "name": "N. Williams"
+    },
+    {
+     "n": 17,
+     "name": "G. Taylor"
+    },
+    {
+     "n": 20,
+     "name": "M. Torres"
+    },
+    {
+     "n": 21,
+     "name": "F. Escobar"
+    },
+    {
+     "n": 23,
+     "name": "L. Paradela"
+    },
+    {
+     "n": 25,
+     "name": "S. Acuña"
+    },
+    {
+     "n": 26,
+     "name": "A. Soto"
+    },
+    {
+     "n": 28,
+     "name": "G. Torres"
+    },
+    {
+     "n": 40,
+     "name": "A. Madriz"
+    }
+   ],
+   "subs": [
+    {
+     "name": "I. Alfaro"
+    },
+    {
+     "name": "J. Azofeifa"
+    },
+    {
+     "name": "S. Taylor"
+    },
+    {
+     "name": "P. Arboine"
+    },
+    {
+     "name": "D. Guzmán"
+    },
+    {
+     "name": "M. Elizondo"
+    },
+    {
+     "name": "B. Hernández"
+    },
+    {
+     "name": "O. Sinclair"
+    },
+    {
+     "name": "K. Arboine"
+    },
+    {
+     "name": "A. Rodríguez"
+    }
+   ]
+  }
  }
 }
