@@ -21,7 +21,27 @@ const fillEv = (id, ev) => { ev = ev || []; for (const fx of (EVENTOS[id] || [])
   if (e) { if (fx.jugador) e[3] = fx.jugador; if (fx.como) e[1] = fx.como; }
 } return ev; };
 for (const m of D.matches) fillEv(m.id, m.ev);
-const M = D.matches.slice().sort((a,b) => new Date(a.d) - new Date(b.d));
+/* Torneo en curso: la API ya trae el calendario del Clausura siguiente (jornadas 1, 2…), que no se mezcla con el Apertura.
+   Las rondas de eliminación ("Semi-finals", "Final") no traen número: se numeran después de la última jornada
+   (ida y vuelta por separado) y llevan su propio nombre. */
+const TORNEO = (() => { const p = D.matches.filter(m => m.hs !== undefined).sort((a,b) => new Date(b.d) - new Date(a.d))[0]; return String(p?.round || 'Apertura').split(' - ')[0]; })();
+const M = D.matches.filter(m => String(m.round).split(' - ')[0] === TORNEO).sort((a,b) => new Date(a.d) - new Date(b.d));
+const REG = Math.max(0, ...M.filter(m => m.r).map(m => m.r));
+const RL = {}, RS = {};
+{ const KO = { 'Quarter-finals': ['Cuartos de final', 'Cuartos'], 'Semi-finals': ['Semifinal', 'Semi'], 'Final': ['Final', 'Final'] };
+  const stages = [...new Set(M.filter(m => !m.r).map(m => String(m.round).split(' - ').pop()))];
+  let n = REG;
+  for (const st of stages) {
+    const ms = M.filter(m => !m.r && String(m.round).split(' - ').pop() === st);
+    const leg = m => ms.filter(x => [x.h, x.a].sort().join() === [m.h, m.a].sort().join() && new Date(x.d) < new Date(m.d)).length;
+    const legs = Math.max(...ms.map(leg)) + 1;
+    const [nm, sh] = KO[st] || [st, st];
+    for (let i = 0; i < legs; i++) { n++; RL[n] = legs > 1 ? `${nm} · ${i ? 'vuelta' : 'ida'}` : nm; RS[n] = legs > 1 ? `${sh} ${i ? 'vuelta' : 'ida'}` : sh; }
+    for (const m of ms) { m.r = n - legs + 1 + leg(m); m.ko = true; }
+  }
+}
+const rlab = r => RL[r] || `Jornada ${r}`;
+const rsh = r => RS[r] || `J${r}`;
 const rounds = [...new Set(M.map(m => m.r))].sort((a,b) => a-b);
 const lastPlayed = Math.max(...M.filter(played).map(m => m.r));
 
@@ -109,7 +129,8 @@ function tableRows(mode) {
   // así no depende de que Highlightly actualice su tabla.
   const acc = {};
   for (const t of Object.keys(T)) acc[t] = { t: +t, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 };
-  const results = M.map(m => {
+  // solo fase regular: las series de eliminación no suman a la tabla
+  const results = M.filter(m => !m.ko).map(m => {
     if (played(m)) return off(m);
     // también los partidos EN VIVO, con el marcador del momento (la tabla se mueve mientras se juega)
     const lv = LIVE.find(x => x.id === m.id && x.started && x.score);
@@ -133,7 +154,7 @@ const formHtml = f => `<span class="form" aria-label="Últimos 5: ${f.map(x => (
 
 /* ---------- jornada board ---------- */
 const jsel = document.getElementById('jsel');
-jsel.innerHTML = rounds.map(r => `<option value="${r}">Jornada ${r}</option>`).join('');
+jsel.innerHTML = rounds.map(r => `<option value="${r}">${rlab(r)}</option>`).join('');
 jsel.onchange = () => { S.moved = true; S.j = +jsel.value; S.sel = null; renderBoard(); };
 document.getElementById('prev').onclick = () => { S.moved = true; S.j--; S.sel = null; renderBoard(); };
 document.getElementById('next').onclick = () => { S.moved = true; S.j++; S.sel = null; renderBoard(); };
@@ -179,7 +200,7 @@ function renderBoard() {
   document.querySelector('.jhead .step').hidden = false;
   document.querySelector('.jhead .sub').textContent = 'Primera División · Apertura 2026';
   const list = M.filter(m => m.r === S.j);
-  document.getElementById('jt').textContent = `Jornada ${S.j}`;
+  document.getElementById('jt').textContent = rlab(S.j);
   jsel.value = S.j;
   document.getElementById('prev').disabled = S.j <= rounds[0];
   document.getElementById('next').disabled = S.j >= rounds[rounds.length-1];
@@ -293,7 +314,7 @@ function renderPrevia(m, box) {
     ${isNext(t) && !suspendedNext.some(x => x.t === t) && !onFour.some(y => y.t === t) ? '<li><span class="x" style="margin:0">Sin suspendidos ni jugadores en capilla</span></li>' : ''}</ul></div>`;
   const last5 = t => `<div><h3>${esc(T[t].name)}</h3><ul class="plist">${M.filter(x => played(x) && (x.h === t || x.a === t)).slice(-5).reverse().map(x0 => {
     const x = off(x0), home = x.h === t, gf = home ? x.hs : x.as, ga = home ? x.as : x.hs, r = gf > ga ? 'W' : gf < ga ? 'L' : 'D';
-    return `<li><span class="res ${r}">${({W:'G',D:'E',L:'P'})[r]}</span>${home ? 'vs' : 'en'} ${esc(T[home ? x.a : x.h].name)}<span class="x">${gf}–${ga} · J${x.r}</span></li>`; }).join('')}</ul></div>`;
+    return `<li><span class="res ${r}">${({W:'G',D:'E',L:'P'})[r]}</span>${home ? 'vs' : 'en'} ${esc(T[home ? x.a : x.h].name)}<span class="x">${gf}–${ga} · ${rsh(x.r)}</span></li>`; }).join('')}</ul></div>`;
   const h2h = M.filter(x => played(x) && ((x.h === m.h && x.a === m.a) || (x.h === m.a && x.a === m.h))).map(off);
   const gol = t => `<div><h3>${esc(T[t].name)}</h3><ul class="plist">${topScorers.filter(g => g.t === t).slice(0, 3).map(g => `<li>${esc(g.name)}${isNext(t) && suspendedNext.some(x => x.t === t && x.name === g.name) ? ' <span class="chip sus">No juega</span>' : ''}<span class="x">${g.g} ${g.g === 1 ? 'gol' : 'goles'}</span></li>`).join('') || '<li><span class="x" style="margin:0">Sin goles todavía</span></li>'}</ul></div>`;
   const pr = P && P.predictions?.prematch?.length ? P.predictions.prematch[P.predictions.prematch.length - 1].probabilities : null;
@@ -307,7 +328,7 @@ function renderPrevia(m, box) {
       <div><div class="dnum" style="font-size:40px">${esc(fmtTime(m.d))}</div></div>
       <div class="dteam">${crest(m.a)}<span>${esc(T[m.a].name)}</span></div>
     </div>
-    <div class="dmeta">Previa · ${esc(fmtDay(m.d))} · Jornada ${m.r}${venueHtml(venueOf(m) || (P && P.venue?.name) || '')}</div>
+    <div class="dmeta">Previa · ${esc(fmtDay(m.d))} · ${esc(rlab(m.r))}${venueHtml(venueOf(m) || (P && P.venue?.name) || '')}</div>
     ${prob}
     <div class="pv">
       <section class="pv-lu" style="${kitVars(T[m.h].name, T[m.a].name)}"><h3>Alineaciones</h3><p class="lead">${lineNote}</p>
@@ -323,7 +344,7 @@ function renderPrevia(m, box) {
         <section><h3>Bajas y alertas</h3><div class="two">${bajas(m.h)}${bajas(m.a)}</div></section>
         <section><h3>Cómo llegan</h3><table class="cmp"><tr><td>${esc(T[m.h].ab)}</td><td></td><td>${esc(T[m.a].ab)}</td></tr>${cmp.map(c => `<tr><td>${c[1]}</td><td>${c[0]}</td><td>${c[2]}</td></tr>`).join('')}</table></section>
         <section><h3>Últimos 5</h3><div class="two">${last5(m.h)}${last5(m.a)}</div></section>
-        <section><h3>Cara a cara en el torneo</h3><ul class="plist">${h2h.length ? h2h.map(x => `<li>J${x.r} · ${esc(T[x.h].name)} <b>${x.hs}–${x.as}</b> ${esc(T[x.a].name)}</li>`).join('') : '<li><span class="x" style="margin:0">No se han enfrentado en este torneo</span></li>'}</ul></section>
+        <section><h3>Cara a cara en el torneo</h3><ul class="plist">${h2h.length ? h2h.map(x => `<li>${rsh(x.r)} · ${esc(T[x.h].name)} <b>${x.hs}–${x.as}</b> ${esc(T[x.a].name)}</li>`).join('') : '<li><span class="x" style="margin:0">No se han enfrentado en este torneo</span></li>'}</ul></section>
         <section><h3>Goleadores</h3><div class="two">${gol(m.h)}${gol(m.a)}</div></section>
       </div>
     </div></div>`;
@@ -383,7 +404,7 @@ function renderDetail() {
       <div><div class="dnum">${m.hs} – ${m.as}</div></div>
       <div class="dteam">${crest(m.a)}<span>${esc(T[m.a].name)}</span></div>
     </div>
-    <div class="dmeta">${esc(statusLine(m))} · ${esc(fmtDay(m.d))}, ${esc(fmtTime(m.d))} · Jornada ${m.r}${venueHtml(venueOf(m))}</div>
+    <div class="dmeta">${esc(statusLine(m))} · ${esc(fmtDay(m.d))}, ${esc(fmtTime(m.d))} · ${esc(rlab(m.r))}${venueHtml(venueOf(m))}</div>
     ${MESA[m.id] ? `<p class="hint" style="margin:12px auto 0;max-width:620px;text-align:center">${esc(MESA[m.id].note)}</p>` : ''}
     <div class="dcols"><div><h3>Minuto a minuto</h3>
       ${ev.length ? `<ol class="tl">${ev.map(e => `<li><span class="h">${e[2] ? evHtml(e) : ''}</span><span class="min">${esc(e[0])}'</span><span>${e[2] ? '' : evHtml(e)}</span></li>`).join('')}</ol>` : '<p class="hint">Sin eventos registrados.</p>'}
@@ -461,7 +482,7 @@ function statsHtml() {
   const pct = n => Math.round(100 * n / (P.length || 1)) + '%';
   const fair = tids.map(t => ({ t, name: T[t].name, y: (teamCards[t] || {}).y || 0, r: (teamCards[t] || {}).r || 0 })).map(r => ({ ...r, v: r.y + 3 * r.r, sub: `${r.y} amarillas · ${r.r} rojas` })).sort((a, b) => a.v - b.v);
   const sinEv = P.filter(m => off(m).hs + off(m).as > 0 && !(m.ev || []).some(e => ['goal', 'pen', 'og'].includes(e[1])));
-  const noEv = sinEv.length ? `No incluye ${sinEv.map(m => `${esc(T[m.h].name)} ${off(m).hs}-${off(m).as} ${esc(T[m.a].name)} (J${m.r})`).join(', ')}.` : '';
+  const noEv = sinEv.length ? `No incluye ${sinEv.map(m => `${esc(T[m.h].name)} ${off(m).hs}-${off(m).as} ${esc(T[m.a].name)} (${rsh(m.r)})`).join(', ')}.` : '';
   const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
   const srcNote = 'Fuente: datos de cada partido; se actualiza solo.';
   const noApi = '<p class="hint">Todavía no hay datos. Se cargan automáticamente en las próximas horas.</p>';
@@ -470,7 +491,7 @@ function statsHtml() {
     <div class="kpis">
       ${kpi(goals, 'goles en ' + P.length + ' partidos')}${kpi((goals / (P.length || 1)).toFixed(2), 'goles por partido')}
       ${kpi(pct(hw), 'ganó el local')}${kpi(pct(dw), 'empates')}${kpi(pct(aw), 'ganó la visita')}
-      ${big ? kpi(`${big.hs}-${big.as}`, `mayor goleada: ${esc(T[big.h].name)} vs ${esc(T[big.a].name)}, J${big.r}`) : ''}
+      ${big ? kpi(`${big.hs}-${big.as}`, `mayor goleada: ${esc(T[big.h].name)} vs ${esc(T[big.a].name)}, ${rsh(big.r)}`) : ''}
     </div></section>
   <h2 class="shead">Jugadores</h2>
   <div class="sgrid">
@@ -542,7 +563,7 @@ function renderView() {
       <div class="wide">
         <section class="panel"><div class="ph2"><h2>Suspendidos para su próximo partido</h2></div>
           
-          ${suspendedNext.length ? `<ol class="list">${suspendedNext.map(s => `<li><span class="chip sus">${esc(s.why)}</span>${crest(s.t)}<span class="nm"><b>${esc(s.name)}</b><span>${esc(T[s.t].name)} · se pierde ${s.nexts && s.nexts.length ? s.nexts.map(n => `J${n.r} vs ${esc(T[n.h === s.t ? n.a : n.h].name)}`).join(' y ') : 'el próximo partido'}</span></span></li>`).join('')}</ol>` : '<p class="hint">Nadie suspendido para la próxima jornada.</p>'}
+          ${suspendedNext.length ? `<ol class="list">${suspendedNext.map(s => `<li><span class="chip sus">${esc(s.why)}</span>${crest(s.t)}<span class="nm"><b>${esc(s.name)}</b><span>${esc(T[s.t].name)} · se pierde ${s.nexts && s.nexts.length ? s.nexts.map(n => `${rsh(n.r)} vs ${esc(T[n.h === s.t ? n.a : n.h].name)}`).join(' y ') : 'el próximo partido'}</span></span></li>`).join('')}</ol>` : '<p class="hint">Nadie suspendido para la próxima jornada.</p>'}
         </section>
         <section class="panel"><div class="ph2"><h2>En capilla</h2></div>
           
@@ -553,7 +574,7 @@ function renderView() {
           ${yellowsHtml(topYellow.filter(y => y.n >= 3).length)}</section></div>
       <div class="side">
         <section class="panel"><div class="ph2"><h2>Expulsados</h2></div>
-          <ol class="list">${reds.map(r => `<li><span class="ico rc" aria-hidden="true"></span>${crest(r.t)}<span class="nm"><b>${esc(r.name)}</b><span>${esc(T[r.t].name)} · J${r.r} vs ${esc(T[r.opp].name)}, min ${esc(r.time)}'</span></span></li>`).join('')}</ol></section>
+          <ol class="list">${reds.map(r => `<li><span class="ico rc" aria-hidden="true"></span>${crest(r.t)}<span class="nm"><b>${esc(r.name)}</b><span>${esc(T[r.t].name)} · ${rsh(r.r)} vs ${esc(T[r.opp].name)}, min ${esc(r.time)}'</span></span></li>`).join('')}</ol></section>
         <section class="panel"><div class="ph2"><h2>Tarjetas por equipo</h2></div>
           <div class="tw"><table><thead><tr><th class="l">Equipo</th><th>Amarillas</th><th>Rojas</th></tr></thead>
           <tbody>${fair.map(f => `<tr><td class="l"><span class="tn">${crest(f.t)}${esc(T[f.t].name)}</span></td><td>${f.y}</td><td>${f.r}</td></tr>`).join('')}</tbody></table></div></section>

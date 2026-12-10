@@ -15,7 +15,10 @@ export async function prerender() {
   const T = D.teams;
   const name = id => T[id]?.name || '?';
   const played = D.matches.filter(m => m.hs !== undefined).sort((a, b) => new Date(a.d) - new Date(b.d));
-  const lastRound = played.length ? Math.max(...played.map(m => m.r)) : null;
+  // la ronda del último partido jugado (las de eliminación no traen número: "Apertura - Semi-finals")
+  const lastRound = played.length ? played[played.length - 1].round : null;
+  const KO = { 'Quarter-finals': 'los cuartos de final', 'Semi-finals': 'las semifinales', 'Final': 'la final' };
+  const roundTitle = r => { const x = String(r).split(' - ').pop(); return /^\d+$/.test(x) ? `la jornada ${x}` : KO[x] || x; };
 
   const table = D.standings.slice().sort((a, b) => a.pos - b.pos).map(s => {
     const t = s.total, dg = t.scoredGoals - t.receivedGoals;
@@ -31,7 +34,7 @@ export async function prerender() {
   const scorers = Object.values(goals).sort((a, b) => b.g - a.g).slice(0, 10)
     .map(s => `<li>${esc(s.player)} (${esc(name(s.tid))}): ${s.g} goles</li>`).join('');
 
-  const results = played.filter(m => m.r === lastRound)
+  const results = played.filter(m => m.round === lastRound)
     .map(m => `<li>${esc(name(m.h))} ${m.hs} – ${m.as} ${esc(name(m.a))}</li>`).join('');
 
   const season = D.league?.season || '';
@@ -39,7 +42,7 @@ export async function prerender() {
 <section class="panel" aria-label="Resumen del torneo">
 <h2>Tabla de posiciones · Primera División de Costa Rica ${esc(season)}</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${table}</tbody></table></div>
-${lastRound ? `<h2>Resultados de la jornada ${lastRound}</h2><ul>${results}</ul>` : ''}
+${lastRound ? `<h2>Resultados de ${esc(roundTitle(lastRound))}</h2><ul>${results}</ul>` : ''}
 <h2>Goleadores</h2><ol>${scorers}</ol>
 </section>
 ${END}`;
