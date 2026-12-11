@@ -7577,7 +7577,7 @@
  "1407137794": {
   "home": {
    "fuente": "redes de Sporting",
-   "formation": "4-2-3-1",
+   "formation": "3-4-3",
    "rows": [
     [
      {
@@ -7595,42 +7595,40 @@
       "name": "K. Espinoza"
      },
      {
-      "n": 8,
-      "name": "C. Pineda"
-     },
-     {
       "n": 27,
       "name": "A. Chévez"
      }
     ],
     [
      {
-      "n": 22,
-      "name": "D. Salas"
+      "n": 7,
+      "name": "J. M. Pinto"
      },
      {
       "n": 10,
       "name": "A. López"
-     }
-    ],
-    [
-     {
-      "n": 28,
-      "name": "J. Navarro"
      },
      {
-      "n": 21,
-      "name": "M. Ureña"
+      "n": 8,
+      "name": "C. Pineda"
      },
      {
-      "n": 7,
-      "name": "J. M. Pinto"
+      "n": 22,
+      "name": "Y. Salas"
      }
     ],
     [
      {
       "n": 11,
       "name": "R. Carballo"
+     },
+     {
+      "n": 21,
+      "name": "M. Ureña"
+     },
+     {
+      "n": 28,
+      "name": "J. Navarro"
      }
     ]
    ],
@@ -7666,7 +7664,7 @@
     },
     {
      "n": 22,
-     "name": "D. Salas"
+     "name": "Y. Salas"
     },
     {
      "n": 23,
