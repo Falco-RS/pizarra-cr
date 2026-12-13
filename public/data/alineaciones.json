@@ -7820,5 +7820,307 @@
    ],
    "subs": []
   }
+ },
+ "1407138645": {
+  "home": {
+   "fuente": "planilla oficial (UNAFUT)",
+   "formation": "4-4-2",
+   "rows": [
+    [
+     {
+      "n": 40,
+      "name": "A. Madriz"
+     }
+    ],
+    [
+     {
+      "n": 17,
+      "name": "G. Taylor"
+     },
+     {
+      "n": 21,
+      "name": "F. Escobar"
+     },
+     {
+      "n": 4,
+      "name": "K. Waston"
+     },
+     {
+      "n": 22,
+      "name": "J. Azofeifa"
+     }
+    ],
+    [
+     {
+      "n": 28,
+      "name": "G. Torres"
+     },
+     {
+      "n": 20,
+      "name": "M. Torres",
+      "c": true
+     },
+     {
+      "n": 25,
+      "name": "S. Acuña"
+     },
+     {
+      "n": 26,
+      "name": "A. Soto"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "N. Williams"
+     },
+     {
+      "n": 24,
+      "name": "O. Sinclair"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 4,
+     "name": "K. Waston"
+    },
+    {
+     "n": 7,
+     "name": "N. Williams"
+    },
+    {
+     "n": 17,
+     "name": "G. Taylor"
+    },
+    {
+     "n": 20,
+     "name": "M. Torres",
+     "c": true
+    },
+    {
+     "n": 21,
+     "name": "F. Escobar"
+    },
+    {
+     "n": 22,
+     "name": "J. Azofeifa"
+    },
+    {
+     "n": 24,
+     "name": "O. Sinclair"
+    },
+    {
+     "n": 25,
+     "name": "S. Acuña"
+    },
+    {
+     "n": 26,
+     "name": "A. Soto"
+    },
+    {
+     "n": 28,
+     "name": "G. Torres"
+    },
+    {
+     "n": 40,
+     "name": "A. Madriz"
+    }
+   ],
+   "subs": [
+    {
+     "n": 30,
+     "name": "M. Álvarez"
+    },
+    {
+     "n": 5,
+     "name": "J. Mora"
+    },
+    {
+     "n": 27,
+     "name": "S. Taylor"
+    },
+    {
+     "n": 3,
+     "name": "P. Arboine"
+    },
+    {
+     "n": 15,
+     "name": "D. Sequeira"
+    },
+    {
+     "n": 50,
+     "name": "M. Elizondo"
+    },
+    {
+     "n": 8,
+     "name": "D. Guzmán"
+    },
+    {
+     "n": 23,
+     "name": "L. Paradela"
+    },
+    {
+     "n": 19,
+     "name": "K. Arboine"
+    },
+    {
+     "n": 14,
+     "name": "A. Rodríguez"
+    }
+   ]
+  },
+  "away": {
+   "fuente": "planilla oficial (UNAFUT)",
+   "formation": "4-2-3-1",
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "W. Ortega"
+     }
+    ],
+    [
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "n": 3,
+      "name": "G. González",
+      "c": true
+     },
+     {
+      "n": 26,
+      "name": "F. Piñar"
+     }
+    ],
+    [
+     {
+      "n": 14,
+      "name": "R. Wilson"
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 11,
+      "name": "L. Díaz"
+     },
+     {
+      "n": 34,
+      "name": "C. Pérez"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "R. Cisneros"
+     }
+    ]
+   ],
+   "aprox": true,
+   "list": [
+    {
+     "n": 3,
+     "name": "G. González",
+     "c": true
+    },
+    {
+     "n": 11,
+     "name": "L. Díaz"
+    },
+    {
+     "n": 14,
+     "name": "R. Wilson"
+    },
+    {
+     "n": 18,
+     "name": "R. Cisneros"
+    },
+    {
+     "n": 21,
+     "name": "Y. Molina"
+    },
+    {
+     "n": 23,
+     "name": "W. Ortega"
+    },
+    {
+     "n": 26,
+     "name": "F. Piñar"
+    },
+    {
+     "n": 28,
+     "name": "Y. Sosa"
+    },
+    {
+     "n": 34,
+     "name": "C. Pérez"
+    },
+    {
+     "n": 42,
+     "name": "J. P. Ruiz"
+    },
+    {
+     "n": 99,
+     "name": "K. Michel"
+    }
+   ],
+   "subs": [
+    {
+     "n": 1,
+     "name": "B. Mora"
+    },
+    {
+     "n": 32,
+     "name": "L. Unmuth"
+    },
+    {
+     "n": 7,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 9,
+     "name": "A. Zaldívar"
+    },
+    {
+     "n": 22,
+     "name": "R. Matarrita"
+    },
+    {
+     "n": 15,
+     "name": "F. Samadian"
+    },
+    {
+     "n": 36,
+     "name": "I. Badilla"
+    },
+    {
+     "n": 29,
+     "name": "D. Aguilar"
+    },
+    {
+     "n": 35,
+     "name": "R. Parkins"
+    },
+    {
+     "n": 10,
+     "name": "J. P. Añor"
+    }
+   ]
+  }
  }
 }
