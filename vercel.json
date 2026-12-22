@@ -36,12 +36,42 @@
           "value": "application/manifest+json"
         }
       ]
+    },
+    {
+      "source": "/bi",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/bi.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/de/:origen",
       "destination": "/index.html"
+    },
+    {
+      "source": "/bi",
+      "destination": "/bi.html"
     }
   ]
 }

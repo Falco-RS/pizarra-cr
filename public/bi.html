@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Pizarra BI</title>
+<meta name="claude:search" content="Tablero interactivo de análisis del fútbol de Costa Rica: tabla, rendimiento por equipo, goleadores y una sección sobre el modelo de datos y sus controles de calidad. Se elige jornada, condición y equipo. Fondo oscuro con verde y amarillo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0E0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0E1311;--sf:#161C19;--sunk:#1D2521;--ln:#27312C;--ink:#E6EBE5;--mu:#9AA69F;--g:#48C186;--gs:#17352A;--y:#F0BE1E;--r:#FF5A6E;--b:#6FA8FF;--n:#4A5650;--d:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+h1,h2,h3{font-family:var(--d);line-height:1.08;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:30ch}h2{font-size:25px;font-weight:700}h3{font-size:20px;font-weight:700}
+.mu{color:var(--mu);font-size:14px}[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:4px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mu);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0A0E0C;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding-block:8px}
+.brand{font:800 26px/1 var(--d);color:var(--ink);text-decoration:none;letter-spacing:.5px}.brand b{color:var(--g)}.brand span{font-weight:600;color:var(--mu);margin-left:6px}
+nav{display:flex;margin-left:auto;overflow-x:auto}nav button{background:none;border:0;padding:10px 13px;min-height:44px;border-radius:6px;font:600 18px/1.2 var(--d);color:var(--mu);white-space:nowrap}
+nav button[aria-current=page]{color:var(--g);background:var(--gs)}nav button:hover{color:var(--ink)}
+@media(max-width:640px){nav{margin:0 -8px;width:calc(100% + 16px)}nav button{padding-inline:7px;font-size:17px;flex:1 0 auto}}
+#puerta{max-width:460px;margin:14vh auto 0;padding:0 16px}#puerta form{display:flex;gap:8px;margin-top:20px}#puerta input{flex:1;background:var(--sunk);border:1px solid var(--n);border-radius:6px;padding:0 12px;height:46px;font-size:16px}
+.go{background:var(--g);color:#06130C;border:0;border-radius:6px;font-weight:600;padding:0 18px;height:46px}
+main section{padding-block:30px 48px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap}.top p{margin-top:8px;max-width:64ch}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);margin:24px 0 14px;border-block:1px solid var(--ln)}.kp div{padding:14px 16px;border-left:1px solid var(--ln)}.kp div:first-child{border:0;padding-left:0}
+.kp b{display:block;font:700 42px/1 var(--d)}.kp span{color:var(--mu);font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.g2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}.g2.i{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.g2.e{grid-template-columns:1fr 1fr}.col{display:grid;gap:14px;align-content:start}
+.hd{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.hd p{margin-top:2px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:7px;padding:3px;align-self:start}.seg button{border:0;background:none;padding:0 12px;min-height:38px;border-radius:5px;color:var(--mu);font-size:14px}.seg [aria-pressed=true]{background:var(--gs);color:var(--g);font-weight:600}
+.rg{display:grid;gap:2px;width:min(280px,100%)}.rg input{accent-color:var(--g);width:100%;height:32px}
+table{width:100%;border-collapse:collapse}th{font-weight:400;color:var(--mu);font-size:13px;text-align:right;padding:6px}td{padding:0 6px;text-align:right;border-top:1px solid var(--ln);height:44px}@media(min-width:901px){#tabla td{height:57px}}th:nth-child(2),td:nth-child(2){text-align:left}th:last-child,td:last-child{text-align:left}
+#tabla tbody tr{cursor:pointer}#tabla tbody tr:hover{background:var(--sunk)}#tabla button{background:none;border:0;padding:0;font-weight:600;display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;line-height:1.2}
+.esc{width:22px;height:22px;object-fit:contain;flex:none}.pb{display:flex;align-items:center;gap:8px}.pb i{height:12px;border-radius:2px;background:var(--n);display:block}.pb .t{background:var(--g)}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}.chips button{display:flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--sf);border-radius:22px;padding:0 14px 0 10px;min-height:44px;font-size:14px}.chips [aria-pressed=true]{background:var(--gs);border-color:var(--g);color:var(--g);font-weight:600}
+#ficha{display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--ln);padding-top:12px;margin-top:10px;min-height:48px;font-size:14px}#ficha b{font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr auto auto;gap:0 18px}.cmp>*{padding:10px 0;border-top:1px solid var(--ln)}.cmp>:nth-child(-n+3){border:0;padding-top:0;color:var(--mu);font-size:13px}.cmp :nth-child(3n),.cmp :nth-child(3n+2){text-align:right}
+.br{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:12px;align-items:center;padding:5px 0;line-height:1.25}.br small{display:block;color:var(--mu);font-size:13px}.br div{display:flex;align-items:center}.br i{height:20px;display:block}.br b{margin-left:8px}
+select{background:var(--sunk);border:1px solid var(--n);border-radius:6px;height:44px;padding:0 10px;font-size:16px;max-width:100%}
+@media(max-width:900px){.g2,.g2.i,.g2.e{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.kp{grid-template-columns:1fr 1fr}.kp div{padding:12px 0 12px 12px}.kp div:nth-child(odd){border-left:0;padding-left:0}.kp div:nth-child(n+3){border-top:1px solid var(--ln)}.kp b{font-size:36px}.card{padding:14px}.xs{display:none}#tabla td,#tabla th{padding-inline:4px}}
+</style>
+<header id="cab"><div class="in"><a class="brand" href="/">PIZARRA <b>CR</b><span>BI</span></a>
+<nav id="nav" hidden aria-label="Secciones"><button data-v="liga">La liga</button><button data-v="equipo">Equipo</button><button data-v="goleadores">Goleadores</button><button data-v="como">Cómo se hizo</button></nav></div></header>
+
+<div id="puerta" hidden><h1>Análisis de acceso privado</h1><p class="mu" id="aviso" style="margin-top:10px">Esta sección se abre con el enlace que compartió su autor. Si tenés la clave, escribila aquí.</p>
+<form id="fclave"><input id="clave" type="password" autocomplete="off" aria-label="Clave de acceso" placeholder="Clave de acceso"><button class="go">Entrar</button></form></div>
+
+<main class="in" id="app" hidden>
+<section id="v-liga">
+  <div class="top"><div><h1 id="t-liga"></h1><p class="mu" id="s-liga"></p></div>
+  <label class="rg"><span class="mu">Ver la liga hasta la jornada <b id="jn" style="color:var(--ink)"></b></span><input type="range" id="jor" min="1"></label></div>
+  <div class="kp" id="k-liga"></div>
+  <div class="g2"><div class="card"><div class="hd"><div><h2>Tabla de posiciones</h2><p class="mu">Tocá un equipo para analizarlo</p></div><div class="seg" id="cond"><button data-c="todo">Todo</button><button data-c="casa">Casa</button><button data-c="visita">Visita</button></div></div>
+    <table id="tabla"><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th class="xs">GF</th><th class="xs">GC</th><th>DG</th><th style="width:32%">Puntos</th></tr></thead><tbody></tbody></table></div>
+  <div class="col"><div class="card"><div class="hd"><div><h2>La carrera por el liderato</h2><p class="mu">Puntos acumulados por jornada. En color, los tres primeros</p></div></div><svg id="carrera" height="300" role="img" aria-label="Puntos acumulados por jornada"></svg></div>
+    <div class="card"><div class="hd"><div><h2 id="t-tramo"></h2><p class="mu">Goles por tramo, con el tiempo agregado incluido</p></div></div><svg id="tramos" height="190" role="img" aria-label="Goles por tramo de quince minutos"></svg></div></div></div>
+</section>
+
+<section id="v-equipo" hidden>
+  <h1 id="t-eq"></h1><p class="mu" id="s-eq" style="margin-top:8px"></p><div class="chips" id="chips"></div>
+  <div class="kp" id="k-eq"></div>
+  <div class="card"><div class="hd"><div><h2>Partido a partido</h2><p class="mu">Diferencia de gol por jornada. Verde ganó, gris empató, rojo perdió. Tocá una barra</p></div></div><svg id="racha" height="230" role="group" aria-label="Resultados por jornada"></svg><div id="ficha" aria-live="polite"></div></div>
+  <div class="g2 e" style="margin-top:14px"><div class="card"><div class="hd"><div><h2>Cuándo anota y cuándo recibe</h2><p class="mu">Verde, goles a favor. Rojo, goles en contra</p></div></div><svg id="mom" height="250" role="img" aria-label="Goles a favor y en contra por tramo"></svg></div>
+  <div class="card"><div class="hd"><div><h2>Contra el promedio de la liga</h2><p class="mu" id="s-cmp"></p></div></div><div class="cmp" id="cmp"></div></div></div>
+  <div class="card" style="margin-top:14px"><div class="hd"><div><h2>Cuánto llega y cuánto concreta</h2><p class="mu" id="s-disp"></p></div></div><svg id="disp" height="340" role="img" aria-label="Tiros a puerta contra goles por partido"></svg></div>
+</section>
+
+<section id="v-goleadores" hidden>
+  <div class="top"><div><h1 id="t-gol"></h1><p class="mu" id="s-gol"></p></div><label><span class="mu" style="display:block">Equipo</span><select id="f-eq"></select></label></div>
+  <div class="kp" id="k-gol"></div>
+  <div class="g2 i"><div class="card"><div class="hd"><div><h2>Goleadores</h2><p class="mu">En amarillo, los goles de penal</p></div></div><div id="b-gol"></div></div>
+  <div class="col"><div class="card"><div class="hd"><div><h2>Asistencias</h2><p class="mu" id="s-asi"></p></div></div><div id="b-asi"></div></div>
+  <div class="card"><div class="hd"><div><h2>Dependencia de un goleador</h2><p class="mu">Parte de los goles del equipo que hizo su máximo anotador</p></div></div><div id="b-dep"></div></div></div></div>
+</section>
+
+<section id="v-como" hidden>
+<style>
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:26px 0 40px;padding:0;list-style:none}.pipe li{border-top:3px solid var(--g);padding-top:12px;position:relative}.pipe li::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--g)}.pipe p{margin-top:6px;color:var(--mu)}
+.md{display:grid;grid-template-columns:1fr auto 1.2fr;align-items:center;margin-top:14px}.tb{border:1px solid var(--n);border-radius:8px;overflow:hidden;background:var(--bg)}.tb b{display:block;background:var(--gs);color:var(--g);padding:7px 12px;font:700 18px/1.2 var(--d)}.tb span{display:block;padding:7px 12px;font-size:14px;color:var(--mu)}.lk{width:54px;align-self:stretch;margin-block:44px;border:2px solid var(--n);border-right:0;position:relative}.lk::before{content:"";position:absolute;right:100%;top:50%;width:0}.lk::after{content:"1 a muchos";position:absolute;top:50%;left:6px;font-size:13px;line-height:1.1;color:var(--mu);transform:translateY(-50%)}
+.q{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 0;border-top:1px solid var(--ln)}.q:first-child{border:0}.q>b{font:700 34px/1 var(--d);min-width:112px}.q p{color:var(--mu)}.q strong{font-weight:600}
+dl{margin-top:10px;display:grid;grid-template-columns:minmax(130px,auto) 1fr;gap:0 18px}dt,dd{padding:9px 0;border-top:1px solid var(--ln)}dt{font-weight:600}dd{color:var(--mu)}
+.rules{padding-left:18px}.rules li{padding:6px 0}.rules li::marker{color:var(--g)}
+@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pipe{grid-template-columns:1fr;gap:22px}.md{grid-template-columns:minmax(0,1fr);gap:10px}.lk{display:none}.q>b{min-width:88px;font-size:28px}dl{grid-template-columns:1fr}dd{border:0;padding-top:0}dt{padding-bottom:0}}
+</style>
+  <h1>De la API al tablero, con control en cada paso</h1><p class="mu" style="margin-top:8px;max-width:68ch">Pizarra CR es un producto en línea. Este tablero usa sus mismos datos, con un modelo propio y controles que se recalculan cada vez que se abre.</p>
+  <ol class="pipe"><li><h3>Extraer</h3><p>Un proceso en GitHub Actions trae resultados de la API de Highlightly cada hora y estadísticas cada seis.</p></li><li><h3>Corregir</h3><p>Se aplican las decisiones de mesa y las asistencias oficiales de UNAFUT, que se cargan a mano.</p></li><li><h3>Modelar</h3><p>Una función arma el modelo en estrella, calcula puntos y corre los controles de calidad.</p></li><li><h3>Mostrar</h3><p>La página filtra y dibuja en el navegador. Los datos del análisis solo se entregan con clave.</p></li></ol>
+  <div class="g2 e"><div class="card"><h2>El modelo</h2><p class="mu">Cada partido se guarda en dos filas, una por equipo. Así, casa, visita y rachas salen con un filtro.</p>
+    <div class="md"><div class="tb"><b>Equipos</b><span>id, nombre, escudo</span></div><div class="lk"></div><div class="col"><div class="tb"><b>Partidos por equipo</b><span>jornada, condición, goles, puntos, tiros, posesión</span></div><div class="tb"><b>Goles</b><span>jornada, minuto, tramo, jugador, tipo</span></div><div class="tb"><b>Asistencias</b><span>jugador, cantidad</span></div></div></div></div>
+  <div class="card"><h2>Controles de calidad</h2><p class="mu" id="s-ctl"></p><div id="ctl" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Reglas del negocio</h2><ul class="rules"><li>El marcador de mesa manda sobre el de cancha en puntos y goles.</li><li>Los goles dados en mesa no entran en el análisis por minuto ni en los goleadores.</li><li>Un autogol suma para el equipo, nunca para un goleador.</li><li>El tiempo agregado cuenta dentro del tramo en que ocurre: 45+2 va en <span style="white-space:nowrap">31–45+</span>.</li><li>Si un dato no existe en la fuente, se dice. No se rellena ni se estima.</li></ul></div>
+  <div class="card"><h2>Definición de métricas</h2><dl><dt>Puntos por partido</dt><dd>Puntos ÷ partidos jugados en la condición elegida</dd><dt>Tiros a puerta</dt><dd>Promedio solo de los partidos con estadística</dd><dt>Goles por tiro</dt><dd>Goles ÷ tiros a puerta, en esos mismos partidos</dd><dt>Dependencia</dt><dd>Goles del máximo anotador ÷ goles del equipo</dd><dt>Desempate</dt><dd>Puntos, diferencia de gol y goles a favor</dd></dl></div></div>
+  <p class="mu" style="margin-top:22px">Hecho con JavaScript, Node.js, GitHub Actions y Vercel. Gráficos en SVG, sin librerías.</p>
+</section>
+</main>
+<style>footer{border-top:1px solid var(--ln);background:#0A0E0C}footer .in{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:22px}footer a{color:var(--g)}</style>
+<footer id="pie" hidden><div class="in"><p>Diseño y análisis: <b>Cristopher Rodríguez Salazar</b> · <a href="https://www.linkedin.com/in/cristopher-rodr%C3%ADguez-32b118231" target="_blank" rel="noopener">LinkedIn</a></p><p class="mu">Datos: Highlightly y UNAFUT. Actualizado <span id="act"></span></p></div></footer>
+
+<script>
+{
+const $ = i => document.getElementById(i), COL = ['var(--g)', 'var(--y)', 'var(--b)'];
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toLocaleString('es-CR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pc = v => nf(v * 100) + '%', sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const sum = (l, k) => l.reduce((s, x) => s + x[k], 0), avg = (l, k) => { const v = l.filter(x => x[k] != null); return v.length ? sum(v, k) / v.length : null; };
+const lee = k => { try { return localStorage.getItem(k); } catch { return null; } }, guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+let D, E, ult, S = { v: 'liga', j: 0, c: 'todo', eq: 0, sel: 0, f: '' };
+
+const filas = () => D.partidos.filter(p => p.j <= S.j);
+const tabla = (P, c = 'todo') => D.equipos.map(e => {
+  const p = P.filter(x => x.equipo === e.id && (c === 'todo' || x.casa === (c === 'casa'))), gf = sum(p, 'gf'), gc = sum(p, 'gc');
+  return { ...e, pj: p.length, gf, gc, dg: gf - gc, pts: sum(p, 'pts') };
+}).sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf || a.nombre.localeCompare(b.nombre));
+const kpis = (id, l) => $(id).innerHTML = l.map(([v, t]) => `<div><b>${v}</b><span>${esc(t)}</span></div>`).join('');
+const img = e => `<img class="esc" src="${esc(e.escudo)}" alt="" onerror="this.style.visibility='hidden'">`;
+const lin = (x1, y1, x2, y2, c = 'var(--ln)') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`;
+const tx = (x, y, t, a = 'middle', s = '') => `<text x="${x}" y="${y}" text-anchor="${a}" style="${s}">${esc(t)}</text>`;
+const FU = 'fill:var(--ink);font-weight:600';
+
+function liga() {
+  const P = filas(), T = tabla(P), [a, b] = T, G = D.goles.filter(g => g.j <= S.j), fin = S.j === ult, C = P.filter(p => p.casa);
+  $('jn').textContent = S.j;
+  const v = fin ? 'terminó líder' : `lideraba en la jornada ${S.j}`;
+  $('t-liga').textContent = a.pts > b.pts ? `${a.nombre} ${v} con ${a.pts - b.pts} ${a.pts - b.pts === 1 ? 'punto' : 'puntos'} de ventaja`
+    : a.dg > b.dg ? `${a.nombre} ${v} por diferencia de gol` : a.gf > b.gf ? `${a.nombre} ${v} por goles a favor` : `${a.nombre} y ${b.nombre}, igualados en la cima`;
+  $('s-liga').textContent = `Primera División, ${D.torneo}. Fase regular, jornadas 1 a ${S.j}.`;
+  kpis('k-liga', [[nf(C.length), 'partidos jugados'], [nf(sum(P, 'gf')), 'goles'], [nf(sum(P, 'gf') / C.length, 2), 'goles por partido'], [pc(C.filter(p => p.gf > p.gc).length / C.length), 'victorias del local'], [G.length ? pc(G.filter(g => g.minuto > 75).length / G.length) : '–', 'de los goles, tras el minuto 75']]);
+  document.querySelectorAll('#cond button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === S.c));
+  const Q = tabla(P, S.c), mx = Math.max(1, Q[0].pts);
+  $('tabla').tBodies[0].innerHTML = Q.map((t, i) => `<tr data-e="${t.id}"><td class="mu">${i + 1}</td><td><button>${img(t)}${esc(t.nombre)}</button></td><td>${t.pj}</td><td class="xs">${t.gf}</td><td class="xs">${t.gc}</td><td class="${t.dg > 0 ? 'pos' : t.dg < 0 ? 'neg' : ''}">${sg(t.dg)}</td><td><div class="pb"><i class="${i < 4 ? 't' : ''}" style="width:${t.pts / mx * 68}%"></i><b>${t.pts}</b></div></td></tr>`).join('');
+  // carrera
+  const W = $('carrera').clientWidth, H = 300, R = W < 480 ? 92 : 112, X = j => 28 + (j - 1) * (W - 28 - R) / Math.max(1, S.j - 1), top = Math.max(10, Math.ceil(a.pts / 10) * 10), Y = p => H - 26 - p / top * (H - 40);
+  let s = '';
+  for (let p = 0; p <= top; p += 10) s += lin(28, Y(p), X(S.j), Y(p)) + tx(20, Y(p) + 4, p, 'end');
+  for (let j = 1; j <= S.j; j++) if (j === 1 || j === S.j || (j % 3 === 0 && S.j - j > 1)) s += tx(X(j), H - 4, j);
+  let yl = -99;
+  const et = T.slice(0, 3).map(t => { const y = Math.max(Y(t.pts) - 8, yl + 17); return yl = y; });
+  T.map((t, i) => [t, i]).reverse().forEach(([t, i]) => {
+    let ac = 0; const pt = []; for (let j = 1; j <= S.j; j++) { ac += sum(P.filter(p => p.equipo === t.id && p.j === j), 'pts'); pt.push(`${X(j)},${Y(ac)}`); }
+    s += `<polyline points="${pt.join(' ')}" fill="none" stroke-linejoin="round" stroke="${COL[i] || '#38443E'}" stroke-width="${i < 3 ? 3 : 1.4}"/>`;
+    if (i < 3) s += `<circle cx="${X(S.j)}" cy="${Y(ac)}" r="4" fill="${COL[i]}"/>` + tx(X(S.j) + 10, et[i] + 4, `${t.nombre} ${t.pts}`, 'start', `fill:${COL[i]};font-weight:600`);
+  });
+  $('carrera').innerHTML = s;
+  // tramos
+  const n = D.tramos.map((_, i) => G.filter(g => g.tramo === i).length), m = Math.max(1, ...n), k = n.indexOf(m), w = $('tramos').clientWidth / 6;
+  $('t-tramo').textContent = `El tramo más goleador: ${D.tramos[k]}`;
+  $('tramos').innerHTML = n.map((q, i) => { const h = q / m * 135; return `<rect x="${i * w + w * .1}" y="${162 - h}" width="${w * .8}" height="${h}" rx="3" fill="${q === m ? 'var(--g)' : 'var(--n)'}"/>` + tx(i * w + w / 2, 155 - h, q, 'middle', FU + ';font-size:14px') + tx(i * w + w / 2, 184, D.tramos[i]); }).join('');
+}
+
+function equipo() {
+  const e = E[S.eq], P = D.partidos, p = P.filter(x => x.equipo === e.id).sort((a, b) => a.j - b.j), T = tabla(P), L = p.filter(x => x.casa), V = p.filter(x => !x.casa), t = T.find(x => x.id === e.id);
+  const g = l => l.filter(x => x.pts === 3).length, pl = sum(L, 'pts') / L.length, pv = sum(V, 'pts') / V.length;
+  $('t-eq').textContent = pl - pv >= .8 ? `${e.nombre} fue otro equipo fuera de casa` : pl - pv >= .25 ? `${e.nombre} rindió mejor en casa que de visita` : pv - pl >= .25 ? `${e.nombre} rindió mejor de visita que en casa` : `${e.nombre} rindió parecido en casa y de visita`;
+  $('s-eq').textContent = `Ganó ${g(L)} de ${L.length} en casa y ${g(V)} de ${V.length} de visita. ${D.torneo}, fase regular.`;
+  $('chips').innerHTML = [...D.equipos].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(x => `<button data-e="${x.id}" aria-pressed="${x.id === e.id}">${img(x)}${esc(x.nombre)}</button>`).join('');
+  kpis('k-eq', [[`${T.indexOf(t) + 1}.º`, `lugar con ${t.pts} puntos`], [t.gf, 'goles a favor'], [t.gc, 'goles en contra'], [nf(pl, 2), 'puntos por partido en casa'], [nf(pv, 2), 'puntos por partido de visita']]);
+  // racha
+  const W = $('racha').clientWidth, ds = p.map(x => x.gf - x.gc), hi = Math.max(1, ...ds), lo = Math.max(1, ...ds.map(d => -d)), u = 150 / (hi + lo), y0 = 22 + hi * u, w = W / p.length, ch = w < 30;
+  if (!p.some(x => x.id === S.sel)) S.sel = p[p.length - 1].id;
+  $('racha').innerHTML = lin(0, y0, W, y0, 'var(--n)') + p.map((x, i) => {
+    const d = ds[i], h = Math.max(4, Math.abs(d) * u), y = d >= 0 ? y0 - h : y0, on = x.id === S.sel;
+    return `<g data-m="${x.id}" tabindex="0" role="button" aria-label="Jornada ${x.j}, ${x.gf} a ${x.gc} contra ${esc(E[x.rival].nombre)}" style="cursor:pointer"><rect x="${i * w}" y="0" width="${w}" height="230" fill="${on ? 'var(--sunk)' : 'transparent'}" rx="4"/><rect x="${i * w + w * .14}" y="${y}" width="${w * .72}" height="${h}" rx="2" fill="${d > 0 ? 'var(--g)' : d < 0 ? 'var(--r)' : 'var(--mu)'}"/>${ch ? '' : tx(i * w + w / 2, d >= 0 ? y - 6 : y + h + 15, `${x.gf}–${x.gc}`, 'middle', FU)}${tx(i * w + w / 2, 210, x.j)}${tx(i * w + w / 2, 225, x.casa ? 'C' : 'V')}</g>`;
+  }).join('');
+  const m = p.find(x => x.id === S.sel), r = P.find(x => x.id === m.id && x.equipo !== e.id), f = new Date(m.fecha).toLocaleDateString('es-CR', { day: 'numeric', month: 'long', timeZone: 'America/Costa_Rica' });
+  $('ficha').innerHTML = `<b>Jornada ${m.j}: ${m.gf}–${m.gc} contra ${esc(E[m.rival].nombre)}</b><span class="mu">${m.casa ? 'En casa' : 'De visita'}, ${f}${m.mesa ? '. Marcador definido en mesa' : ''}</span>` + (m.tiros == null ? '<span class="mu">La fuente no trae estadística de este partido</span>' : `<span>Tiros a puerta <b>${m.tiros}</b> a ${r.tiros}</span><span>Posesión <b>${pc(m.posesion)}</b></span><span>Tiros de esquina <b>${m.corners}</b> a ${r.corners}</span>`);
+  // momentos
+  const A = D.tramos.map((_, i) => D.goles.filter(x => x.equipo === e.id && x.tramo === i).length), B = D.tramos.map((_, i) => D.goles.filter(x => x.rival === e.id && x.tramo === i).length), mm = Math.max(1, ...A, ...B), q = $('mom').clientWidth / 6;
+  $('mom').innerHTML = D.tramos.map((n, i) => { const c = i * q + q / 2, a = A[i] / mm * 88, b = B[i] / mm * 88; return `<rect x="${c - q * .38}" y="${112 - a}" width="${q * .76}" height="${a}" fill="var(--g)" rx="2"/><rect x="${c - q * .38}" y="${138}" width="${q * .76}" height="${b}" fill="var(--r)" rx="2"/>` + tx(c, 106 - a, A[i], 'middle', FU) + tx(c, 153 + b, B[i], 'middle', FU) + tx(c, 130, n); }).join('');
+  // comparación
+  const st = p.filter(x => x.tiros != null), al = P.filter(x => x.tiros != null), ri = st.map(x => P.find(y => y.id === x.id && y.equipo !== e.id));
+  $('s-cmp').textContent = st.length ? `Promedios de ${st.length} partidos con estadística` : 'La fuente no trae estadística de sus partidos';
+  const F = [['Tiros a puerta', avg(st, 'tiros'), avg(al, 'tiros'), 1], ['Tiros a puerta que recibe', avg(ri, 'tiros'), avg(al, 'tiros'), 1], ['Goles por tiro a puerta', sum(st, 'gf') / sum(st, 'tiros'), sum(al, 'gf') / sum(al, 'tiros'), 2], ['Tiros de esquina', avg(st, 'corners'), avg(al, 'corners'), 1], ['Posesión', avg(st, 'posesion'), avg(al, 'posesion'), 'p']];
+  $('cmp').innerHTML = `<span></span><span>${esc(e.nombre)}</span><span>Liga</span>` + F.map(([n, a, b, d]) => { const o = v => v == null || !isFinite(v) ? '–' : d === 'p' ? pc(v) : nf(v, d); return `<span>${n}</span><b>${o(a)}</b><span class="mu">${o(b)}</span>`; }).join('');
+  // dispersión
+  const Z = D.equipos.map(x => { const l = P.filter(y => y.equipo === x.id && y.tiros != null); return { ...x, x: avg(l, 'tiros'), y: l.length ? sum(l, 'gf') / l.length : null }; }).filter(z => z.x != null);
+  const no = D.controles.sinTiros; $('s-disp').textContent = `Promedio por partido con estadística${no.length ? `. No ${no.length > 1 ? 'aparecen' : 'aparece'} ${no.join(', ')}: la fuente no trae sus tiros` : ''}`;
+  const dw = $('disp').clientWidth, x0 = Math.min(...Z.map(z => z.x)) - .4, x1 = Math.max(...Z.map(z => z.x)) + .4, ym = Math.ceil(Math.max(...Z.map(z => z.y)) * 2) / 2 + .25, X = v => 40 + (v - x0) / (x1 - x0) * (dw - 56), Y = v => 290 - v / ym * 280;
+  let s = ''; for (let v = 0; v <= ym; v += .5) s += lin(40, Y(v), dw, Y(v)) + tx(32, Y(v) + 4, nf(v, 1), 'end');
+  for (let v = Math.ceil(x0); v <= x1; v++) s += tx(X(v), 310, v);
+  s += tx(dw, 332, 'Tiros a puerta por partido', 'end') + tx(40, 332, 'Eje vertical: goles', 'start');
+  const oc = Z.map(z => [X(z.x) - 8, Y(z.y) - 8, X(z.x) + 8, Y(z.y) + 8]), fs = dw < 500 ? 11 : 12.5;
+  [...Z].sort((a, b) => (b.id === e.id) - (a.id === e.id) || a.x - b.x).forEach(z => {
+    const on = z.id === e.id, cx = X(z.x), cy = Y(z.y), lw = z.nombre.length * fs * .56 + 4;
+    const op = [[12, 4, 'start'], [-12, 4, 'end'], [0, -13, 'middle'], [0, 23, 'middle'], [10, -11, 'start'], [10, 20, 'start'], [-10, -11, 'end'], [-10, 20, 'end'], [-6, 19, 'start'], [-6, -12, 'start']].map(([dx, dy, an]) => { const l = an === 'start' ? cx + dx : an === 'end' ? cx + dx - lw : cx - lw / 2; return { dx, dy, an, bx: [l, cy + dy - fs, l + lw, cy + dy + 3] }; });
+    const li = b => b[0] > 38 && b[2] < dw && !oc.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]), k = op.find(o => li(o.bx));
+    s += `<circle cx="${cx}" cy="${cy}" r="${on ? 8 : 5.5}" fill="${on ? 'var(--g)' : '#7C8983'}"/>`;
+    if (k) { oc.push(k.bx); s += tx(cx + k.dx, cy + k.dy, z.nombre, k.an, `font-size:${fs}px;${on ? 'fill:var(--g);font-weight:700' : ''}`); }
+  });
+  $('disp').innerHTML = s;
+}
+
+const barra = (n, sub, partes, v, mx) => `<div class="br"><span>${esc(n)}<small>${esc(sub)}</small></span><div>${partes.map(([q, c]) => `<i style="width:${q / mx * 82}%;background:${c}"></i>`).join('')}<b>${v}</b></div></div>`;
+function porJugador(G) {
+  const m = new Map(); for (const g of G) if (g.jugador) { const k = g.jugador + '|' + g.equipo, x = m.get(k) || { n: g.jugador, e: g.equipo, g: 0, p: 0 }; x.g++; if (g.tipo === 'Penal') x.p++; m.set(k, x); }
+  return [...m.values()].sort((a, b) => b.g - a.g || a.p - b.p || a.n.localeCompare(b.n));
+}
+function goleadores() {
+  const G = D.goles.filter(g => !S.f || g.equipo === +S.f), J = porJugador(G), [a, b] = J, eq = S.f ? E[S.f].nombre : '', A = D.asistencias.filter(x => !S.f || x.equipo === eq).sort((x, y) => y.n - x.n);
+  const d = a.g - (b?.g || 0);
+  $('t-gol').textContent = d ? `${a.n} marcó ${d} ${d > 1 ? 'goles' : 'gol'} más que cualquier otro${S.f ? ' del equipo' : ''}` : `${J.filter(x => x.g === a.g).length} jugadores comparten la cima con ${a.g} goles`;
+  $('s-gol').textContent = `${eq || 'Toda la liga'}, fase regular del ${D.torneo}.`;
+  kpis('k-gol', [[a.g, `goles de ${a.n}`], [A[0]?.n ?? '–', A[0] ? `asistencias de ${A[0].jugador}` : 'sin asistidores con 3 o más'], [J.length, 'jugadores anotaron'], [G.filter(g => g.tipo === 'Penal').length, 'goles de penal'], [G.filter(g => g.tipo === 'Autogol').length, S.f ? 'autogoles a su favor' : 'autogoles']]);
+  $('b-gol').innerHTML = J.slice(0, 20).map(x => barra(x.n, E[x.e].nombre, [[x.g - x.p, 'var(--g)'], [x.p, 'var(--y)']], x.g, a.g)).join('');
+  $('s-asi').textContent = `Conteo oficial de UNAFUT, 3 o más${D.asistenciasJornada ? `. Hasta la jornada ${D.asistenciasJornada}` : ''}`;
+  $('b-asi').innerHTML = A.length ? A.slice(0, 8).map((x, i) => barra(x.jugador, x.equipo, [[x.n, x.n === A[0].n ? 'var(--g)' : 'var(--n)']], x.n, A[0].n)).join('') : '<p class="mu">Ningún jugador del equipo llega a 3.</p>';
+  const T = tabla(D.partidos), dp = D.equipos.map(e => { const j = porJugador(D.goles.filter(g => g.equipo === e.id))[0]; return j && { e, j, v: j.g / T.find(t => t.id === e.id).gf }; }).filter(Boolean).sort((x, y) => y.v - x.v);
+  $('b-dep').innerHTML = dp.map((x, i) => barra(x.e.nombre, x.j.n, [[x.v, (S.f ? x.e.id === +S.f : !i) ? 'var(--g)' : 'var(--n)']], pc(x.v), dp[0].v)).join('');
+}
+function como() {
+  const c = D.controles, ok = c.tablaIgual === c.equipos && c.golesMarcador === c.golesDetalle;
+  $('s-ctl').textContent = ok ? 'Las dos conciliaciones cuadran con la fuente en esta carga.' : 'Hay diferencias con la fuente en esta carga. Revisar antes de usar.';
+  $('ctl').innerHTML = [[`${c.tablaIgual}/${c.equipos}`, 'Tabla conciliada', 'Equipos cuyos puntos y goles calculados coinciden con la tabla de la fuente.'], [`${c.golesDetalle}/${c.golesMarcador}`, 'Goles con detalle', `Goles de cancha con minuto y autor o tipo. Aparte hay ${c.golesMesa} dados en mesa.`], [`${c.partidosConTiros}/${c.partidos}`, 'Partidos con tiros', c.sinTiros.length ? `Falta todo lo de ${c.sinTiros.join(', ')}. Por eso queda fuera de esa comparación.` : 'Partidos con estadística de equipo.'], [`${c.jugadoresConDatos}/${c.jugadores}`, 'Jugadores con minutos', 'Cobertura insuficiente: los minutos por jugador no se usan en este tablero.']].map(([n, t, d]) => `<div class="q"><b>${n}</b><div><strong>${t}</strong><p>${esc(d)}</p></div></div>`).join('');
+}
+const VISTAS = { liga, equipo, goleadores, como };
+function pinta() {
+  for (const v in VISTAS) $('v-' + v).hidden = v !== S.v;
+  document.querySelectorAll('#nav button').forEach(b => b.dataset.v === S.v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  VISTAS[S.v]();
+}
+function ir(v, arriba = true) { S.v = VISTAS[v] ? v : 'liga'; try { history.replaceState(null, '', '#' + S.v); } catch {} pinta(); if (arriba) scrollTo(0, 0); }
+
+function iniciar(datos) {
+  D = datos; E = Object.fromEntries(D.equipos.map(e => [e.id, e])); ult = Math.max(...D.partidos.map(p => p.j));
+  S.j = ult; S.eq = tabla(D.partidos)[0].id; $('jor').max = ult; $('jor').value = ult;
+  $('f-eq').innerHTML = '<option value="">Toda la liga</option>' + [...D.equipos].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('');
+  $('act').textContent = new Date(D.actualizado).toLocaleDateString('es-CR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Costa_Rica' });
+  $('puerta').hidden = true; for (const i of ['nav', 'app', 'pie']) $(i).hidden = false;
+  $('nav').onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.v); };
+  $('jor').oninput = e => { S.j = +e.target.value; liga(); };
+  $('cond').onclick = e => { const b = e.target.closest('button'); if (b) { S.c = b.dataset.c; liga(); } };
+  $('tabla').onclick = e => { const r = e.target.closest('tr[data-e]'); if (r) { S.eq = +r.dataset.e; ir('equipo'); } };
+  $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { S.eq = +b.dataset.e; equipo(); document.querySelector('#chips [aria-pressed=true]').focus({ preventScroll: true }); } };
+  const pick = e => { const g = e.target.closest('[data-m]'); if (!g) return; S.sel = +g.dataset.m; equipo(); document.querySelector(`#racha [data-m="${S.sel}"]`).focus({ preventScroll: true }); };
+  $('racha').onclick = pick; $('racha').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } };
+  $('f-eq').onchange = e => { S.f = e.target.value; goleadores(); };
+  let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; pinta(); } });
+  ir(location.hash.slice(1), false);
+}
+async function entrar(clave, avisar) {
+  const puerta = t => { if (t) $('aviso').textContent = t; $('puerta').hidden = false; };
+  if (!clave) return puerta();
+  try {
+    const r = await fetch('/api/bi', { headers: { 'x-bi-clave': encodeURIComponent(clave) } });
+    if (r.status === 401) { guarda('bi', ''); return puerta(avisar ? 'Esa clave no es correcta. Revisala e intentá de nuevo.' : 'El enlace ya no es válido. Pedile uno nuevo a su autor.'); }
+    if (!r.ok) throw 0;
+    const datos = await r.json(); guarda('bi', clave); iniciar(datos);
+  } catch { puerta('No se pudieron cargar los datos. Intentá de nuevo en un momento.'); }
+}
+$('fclave').onsubmit = e => { e.preventDefault(); entrar($('clave').value.trim(), true); };
+const muestra = $('muestra');
+if (muestra) iniciar(JSON.parse(muestra.textContent));
+else {
+  // El enlace compartido es /bi#k=CLAVE. La clave se guarda en este navegador y sale de la barra de direcciones.
+  const k = /^#k=(.+)$/.exec(location.hash);
+  if (k) { try { history.replaceState(null, '', location.pathname); } catch {} }
+  entrar(k ? decodeURIComponent(k[1]) : lee('bi'));
+}
+}
+</script>
+</body>
+</html>
