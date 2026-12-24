@@ -8413,6 +8413,8 @@
  },
  "1410507754": {
   "away": {
+   "aprox": true,
+   "formation": "4-4-2",
    "fuente": "redes de Cartaginés",
    "list": [
     {
@@ -8461,6 +8463,61 @@
      "name": "M. Villalobos"
     }
    ],
+   "rows": [
+    [
+     {
+      "c": true,
+      "n": 1,
+      "name": "K. Briceño"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "C. Barahona"
+     },
+     {
+      "n": 20,
+      "name": "D. Mesén"
+     },
+     {
+      "n": 2,
+      "name": "R. Cordero"
+     },
+     {
+      "n": 12,
+      "name": "J. Quirós"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "M. Morán"
+     },
+     {
+      "n": 30,
+      "name": "A. Mora"
+     },
+     {
+      "n": 15,
+      "name": "L. Flores"
+     },
+     {
+      "n": 39,
+      "name": "M. Villalobos"
+     }
+    ],
+    [
+     {
+      "n": 22,
+      "name": "A. Hernández"
+     },
+     {
+      "n": 9,
+      "name": "J. González"
+     }
+    ]
+   ],
    "subs": [
     {
      "n": 34,
@@ -8505,6 +8562,8 @@
    ]
   },
   "home": {
+   "aprox": true,
+   "formation": "4-2-3-1",
    "fuente": "redes de Alajuelense",
    "list": [
     {
@@ -8552,6 +8611,63 @@
      "n": 18,
      "name": "R. Cisneros"
     }
+   ],
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "W. Ortega"
+     }
+    ],
+    [
+     {
+      "n": 26,
+      "name": "F. Piñar"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "c": true,
+      "n": 3,
+      "name": "G. González"
+     },
+     {
+      "n": 22,
+      "name": "R. Matarrita"
+     }
+    ],
+    [
+     {
+      "n": 14,
+      "name": "R. Wilson"
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     },
+     {
+      "n": 34,
+      "name": "C. Pérez"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "R. Cisneros"
+     }
+    ]
    ],
    "subs": [
     {
