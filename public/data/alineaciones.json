@@ -8712,5 +8712,307 @@
     }
    ]
   }
+ },
+ "1410508605": {
+  "away": {
+   "aprox": true,
+   "formation": "4-2-3-1",
+   "fuente": "redes de Alajuelense",
+   "list": [
+    {
+     "n": 23,
+     "name": "W. Ortega"
+    },
+    {
+     "n": 26,
+     "name": "F. Piñar"
+    },
+    {
+     "n": 99,
+     "name": "K. Michel"
+    },
+    {
+     "c": true,
+     "n": 3,
+     "name": "G. González"
+    },
+    {
+     "n": 21,
+     "name": "Y. Molina"
+    },
+    {
+     "n": 22,
+     "name": "R. Matarrita"
+    },
+    {
+     "n": 14,
+     "name": "R. Wilson"
+    },
+    {
+     "n": 28,
+     "name": "Y. Sosa"
+    },
+    {
+     "n": 11,
+     "name": "L. Díaz"
+    },
+    {
+     "n": 42,
+     "name": "J. P. Ruiz"
+    },
+    {
+     "n": 18,
+     "name": "R. Cisneros"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "n": 23,
+      "name": "W. Ortega"
+     }
+    ],
+    [
+     {
+      "n": 26,
+      "name": "F. Piñar"
+     },
+     {
+      "n": 21,
+      "name": "Y. Molina"
+     },
+     {
+      "c": true,
+      "n": 3,
+      "name": "G. González"
+     },
+     {
+      "n": 22,
+      "name": "R. Matarrita"
+     }
+    ],
+    [
+     {
+      "n": 14,
+      "name": "R. Wilson"
+     },
+     {
+      "n": 28,
+      "name": "Y. Sosa"
+     }
+    ],
+    [
+     {
+      "n": 11,
+      "name": "L. Díaz"
+     },
+     {
+      "n": 99,
+      "name": "K. Michel"
+     },
+     {
+      "n": 42,
+      "name": "J. P. Ruiz"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "R. Cisneros"
+     }
+    ]
+   ],
+   "subs": [
+    {
+     "n": 1,
+     "name": "B. Mora"
+    },
+    {
+     "n": 10,
+     "name": "J. P. Añor"
+    },
+    {
+     "n": 7,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 9,
+     "name": "A. Zaldívar"
+    },
+    {
+     "n": 34,
+     "name": "C. Pérez"
+    },
+    {
+     "n": 35,
+     "name": "R. Parkins"
+    },
+    {
+     "n": 36,
+     "name": "I. Badilla"
+    },
+    {
+     "n": 39,
+     "name": "E. Cruz"
+    },
+    {
+     "n": 5,
+     "name": "C. Borges"
+    },
+    {
+     "n": 25,
+     "name": "S. van der Putten"
+    }
+   ]
+  },
+  "home": {
+   "aprox": true,
+   "formation": "4-4-2",
+   "fuente": "redes de Cartaginés",
+   "list": [
+    {
+     "c": true,
+     "n": 1,
+     "name": "K. Briceño"
+    },
+    {
+     "n": 2,
+     "name": "R. Cordero"
+    },
+    {
+     "n": 7,
+     "name": "M. Morán"
+    },
+    {
+     "n": 9,
+     "name": "J. González"
+    },
+    {
+     "n": 12,
+     "name": "J. Quirós"
+    },
+    {
+     "n": 13,
+     "name": "J. Gaete"
+    },
+    {
+     "n": 15,
+     "name": "L. Flores"
+    },
+    {
+     "n": 18,
+     "name": "C. Barahona"
+    },
+    {
+     "n": 20,
+     "name": "D. Mesén"
+    },
+    {
+     "n": 22,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 30,
+     "name": "A. Mora"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "c": true,
+      "n": 1,
+      "name": "K. Briceño"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "C. Barahona"
+     },
+     {
+      "n": 20,
+      "name": "D. Mesén"
+     },
+     {
+      "n": 2,
+      "name": "R. Cordero"
+     },
+     {
+      "n": 12,
+      "name": "J. Quirós"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "M. Morán"
+     },
+     {
+      "n": 30,
+      "name": "A. Mora"
+     },
+     {
+      "n": 15,
+      "name": "L. Flores"
+     },
+     {
+      "n": 13,
+      "name": "J. Gaete"
+     }
+    ],
+    [
+     {
+      "n": 22,
+      "name": "A. Hernández"
+     },
+     {
+      "n": 9,
+      "name": "J. González"
+     }
+    ]
+   ],
+   "subs": [
+    {
+     "n": 33,
+     "name": "C. Moya"
+    },
+    {
+     "n": 21,
+     "name": "J. Cortés"
+    },
+    {
+     "n": 19,
+     "name": "D. González"
+    },
+    {
+     "n": 17,
+     "name": "Y. López"
+    },
+    {
+     "n": 27,
+     "name": "J. Mora"
+    },
+    {
+     "n": 26,
+     "name": "B. Alfaro"
+    },
+    {
+     "n": 31,
+     "name": "M. Morera"
+    },
+    {
+     "n": 8,
+     "name": "D. López"
+    },
+    {
+     "n": 16,
+     "name": "G. Castro"
+    },
+    {
+     "n": 39,
+     "name": "M. Villalobos"
+    }
+   ]
+  }
  }
 }
