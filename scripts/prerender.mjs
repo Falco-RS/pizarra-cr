@@ -34,7 +34,14 @@ export async function prerender() {
   const scorers = Object.values(goals).sort((a, b) => b.g - a.g).slice(0, 10)
     .map(s => `<li>${esc(s.player)} (${esc(name(s.tid))}): ${s.g} goles</li>`).join('');
 
-  const results = played.filter(m => m.round === lastRound)
+  // la API llama "Final" también a la Gran Final: si la ronda trae varias series, solo va la del último partido
+  const pair = m => [m.h, m.a].sort().join();
+  const lastM = played[played.length - 1];
+  const sameRound = played.filter(m => m.round === lastRound);
+  const multi = new Set(D.matches.filter(m => m.round === lastRound).map(pair)).size > 1 && /Final$/.test(String(lastRound));
+  const lastSeries = multi ? sameRound.filter(m => pair(m) === pair(lastM)) : sameRound;
+  const isGran = multi && Math.min(...lastSeries.map(m => +new Date(m.d))) === Math.max(...[...new Set(D.matches.filter(m => m.round === lastRound).map(pair))].map(pr => Math.min(...D.matches.filter(m => m.round === lastRound && pair(m) === pr).map(m => +new Date(m.d)))));
+  const results = lastSeries
     .map(m => `<li>${esc(name(m.h))} ${m.hs} – ${m.as} ${esc(name(m.a))}</li>`).join('');
 
   const season = D.league?.season || '';
@@ -42,7 +49,7 @@ export async function prerender() {
 <section class="panel" aria-label="Resumen del torneo">
 <h2>Tabla de posiciones · Primera División de Costa Rica ${esc(season)}</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${table}</tbody></table></div>
-${lastRound ? `<h2>Resultados de ${esc(roundTitle(lastRound))}</h2><ul>${results}</ul>` : ''}
+${lastRound ? `<h2>Resultados de ${esc(isGran ? 'la Gran Final' : roundTitle(lastRound))}</h2><ul>${results}</ul>` : ''}
 <h2>Goleadores</h2><ol>${scorers}</ol>
 </section>
 ${END}`;

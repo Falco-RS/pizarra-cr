@@ -192,7 +192,7 @@ td.pts{font-weight:700}
 .pempty{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#fffc;margin:0}
 .pempty.top{top:22%;background:none;padding:0}.pempty.bot{bottom:22%}
 @media (max-width:480px){.two{grid-template-columns:1fr}.pl b{width:24px;height:24px;font-size:11px}.pl span{font-size:10px}}
-.dteam span{min-width:0;overflow-wrap:anywhere}
+.dteam span{min-width:0;overflow-wrap:break-word}
 @media (max-width:480px){.dscore{gap:8px}.dnum{font-size:32px!important}.pred .lab{font-size:12px}}
 
 /* copa */
@@ -400,3 +400,6 @@ tr.aq td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .mc-alt{justify-content:center;align-items:center;color:var(--board-muted);font-weight:600;font-size:14px;border-style:dashed}
 .mc-alt:hover{color:var(--board-ink)}
 .mc .lv{color:#48C186;font-weight:700}
+.dnum.dtime{font-size:40px;white-space:nowrap}
+@media (max-width:480px){.dnum.dtime{font-size:24px!important}}
+@media (max-width:480px){.detail .dteam,.detail .dteam.r{flex-direction:column;justify-content:center;text-align:center;gap:6px;font-size:17px}.detail .dteam.r{flex-direction:column-reverse}.detail .dteam span{overflow-wrap:normal}.detail .dscore{margin-top:30px}}

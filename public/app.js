@@ -28,7 +28,17 @@ const TORNEO = (() => { const p = D.matches.filter(m => m.hs !== undefined).sort
 const M = D.matches.filter(m => String(m.round).split(' - ')[0] === TORNEO).sort((a,b) => new Date(a.d) - new Date(b.d));
 const REG = Math.max(0, ...M.filter(m => m.r).map(m => m.r));
 const RL = {}, RS = {};
-{ const KO = { 'Quarter-finals': ['Cuartos de final', 'Cuartos'], 'Semi-finals': ['Semifinal', 'Semi'], 'Final': ['Final', 'Final'] };
+{ const KO = { 'Quarter-finals': ['Cuartos de final', 'Cuartos'], 'Semi-finals': ['Semifinal', 'Semi'], 'Final': ['Final', 'Final'], 'Gran Final': ['Gran Final', 'Gran Final'] };
+  /* La API llama "Final" tanto a la final de la segunda fase como a la Gran Final: si hay más de una serie,
+     la última en jugarse es la Gran Final. */
+  { const fin = M.filter(m => !m.r && String(m.round).split(' - ').pop() === 'Final');
+    const pair = m => [m.h, m.a].sort().join();
+    const pairs = [...new Set(fin.map(pair))];
+    if (pairs.length > 1) {
+      const first = pr => Math.min(...fin.filter(m => pair(m) === pr).map(m => +new Date(m.d)));
+      const last = pairs.sort((x, y) => first(x) - first(y)).pop();
+      for (const m of fin) if (pair(m) === last) m.round = String(m.round).replace(/Final$/, 'Gran Final');
+    } }
   const stages = [...new Set(M.filter(m => !m.r).map(m => String(m.round).split(' - ').pop()))];
   let n = REG;
   for (const st of stages) {
@@ -325,7 +335,7 @@ function renderPrevia(m, box) {
   box.innerHTML = `<div class="detail">
     <div class="dscore">
       <div class="dteam r"><span>${esc(T[m.h].name)}</span>${crest(m.h)}</div>
-      <div><div class="dnum" style="font-size:40px">${esc(fmtTime(m.d))}</div></div>
+      <div><div class="dnum dtime">${esc(fmtTime(m.d))}</div></div>
       <div class="dteam">${crest(m.a)}<span>${esc(T[m.a].name)}</span></div>
     </div>
     <div class="dmeta">Previa · ${esc(fmtDay(m.d))} · ${esc(rlab(m.r))}${venueHtml(venueOf(m) || (P && P.venue?.name) || '')}</div>
@@ -694,7 +704,7 @@ function intlDetailHtml(m) {
       return `<li><span class="res ${r}">${({W:'G',D:'E',L:'P'})[r]}</span>${x.home ? 'vs' : 'en'} ${esc(clean(x.opp))}<span class="x">${x.gf}–${x.ga} · ${esc(new Date(x.d).toLocaleDateString('es-CR', { ...tz, day: 'numeric', month: 'short' }))}</span></li>`; }).join('')}</ul>` : '<p class="hint">Sin partidos cargados.</p>'}</div>`; };
   const cfSeg = `<div class="seg" role="group" aria-label="Últimos resultados">${[['copa', 'Copa'], ['liga', 'Liga local']].map(([k, l]) => `<button type="button" data-cf="${k}" aria-pressed="${(S.cf || 'copa') === k}">${l}</button>`).join('')}</div>`;
   const luFrom = L => L && L.vs ? `vs ${esc(clean(L.vs))}, ${esc(new Date(L.d).toLocaleDateString('es-CR', { ...tz, day: 'numeric', month: 'short' }))}` : '';
-  return `<div class="detail cd">${head(m.tbd ? '<div class="dnum" style="font-size:20px;white-space:nowrap">Hora por definir</div>' : `<div class="dnum" style="font-size:40px">${esc(fmtTime(m.d))}</div>`)}
+  return `<div class="detail cd">${head(m.tbd ? '<div class="dnum" style="font-size:20px;white-space:nowrap">Hora por definir</div>' : `<div class="dnum dtime">${esc(fmtTime(m.d))}</div>`)}
     <div class="dmeta">Previa · ${esc(roundName)} · ${esc(fmtDay(m.d))}${venueHtml(m.venue || (P && P.venue?.name) || '')}</div>${prob}
     <div class="pv"><section class="pv-lu" style="${kitVars(H.name, A.name)}"><h3>Alineaciones</h3><p class="lead">${off_ ? '<span class="chip ok">Alineación oficial</span>' : '<span class="chip">Probable</span> la última que usó cada equipo. La oficial sale cerca del pitazo.'}</p>
       <div class="fbar"><span><i class="dot h"></i> ${esc(H.name)}</span><span class="f">${esc(HL?.formation || '')}</span></div>${pitchHtml(HL, AL)}
@@ -930,7 +940,7 @@ function ascPrevia(s, E, cr, nm, when) {
   return `<div class="detail">
     <div class="dscore">
       <div class="dteam r"><span>${nm(L)}</span>${cr(L)}</div>
-      <div>${leg.live ? `<div class="dnum">${leg.cual === 'ida' ? `${leg.ga}–${leg.gb}` : `${leg.gb}–${leg.ga}`}</div>` : `<div class="dnum" style="font-size:40px">${leg.fecha ? esc(fmtTime(leg.fecha)) : '—'}</div>`}</div>
+      <div>${leg.live ? `<div class="dnum">${leg.cual === 'ida' ? `${leg.ga}–${leg.gb}` : `${leg.gb}–${leg.ga}`}</div>` : `<div class="dnum dtime">${leg.fecha ? esc(fmtTime(leg.fecha)) : '—'}</div>`}</div>
       <div class="dteam">${cr(V)}<span>${nm(V)}</span></div>
     </div>
     <div class="dmeta">${leg.live ? (leg.vivo ? 'En vivo' : 'Final') : 'Previa'} · ${leg.fecha ? esc(fmtDay(leg.fecha)) : 'Fecha por confirmar'} · Serie ${s.n} · Cuartos de final (${leg.cual})${leg.estadio ? venueHtml(leg.estadio) : ''}${leg.tv ? ` · ${esc(leg.tv)}` : ''}</div>
@@ -1080,7 +1090,7 @@ function seleDetailHtml(m, CR, compName) {
   const HI = m.fem ? null : (SE.historial || {})[rival.name];
   const line = x => { const home = x.h.id === CR, gf = home ? x.hs : x.as, ga = home ? x.as : x.hs, r = gf > ga ? 'W' : gf < ga ? 'L' : 'D';
     return `<li><span class="res ${r}">${({ W: 'G', D: 'E', L: 'P' })[r]}</span>${home ? 'vs' : 'en'} ${esc(home ? x.a.name : x.h.name)}<span class="x">${gf}–${ga} · ${esc(fmtDay(x.d))}</span></li>`; };
-  return `<div class="detail cd">${head(m.tbd ? '<div class="dnum" style="font-size:20px;white-space:nowrap">Hora por definir</div>' : `<div class="dnum" style="font-size:40px">${esc(fmtTime(m.d))}</div>`)}
+  return `<div class="detail cd">${head(m.tbd ? '<div class="dnum" style="font-size:20px;white-space:nowrap">Hora por definir</div>' : `<div class="dnum dtime">${esc(fmtTime(m.d))}</div>`)}
     <div class="dmeta">Previa · ${meta}${P && P.venue?.name ? ' · ' + esc(P.venue.name) : ''}</div>${prob}
     <div class="pv">${lu ? `<section class="pv-lu" style="${kitVars(m.h.name, m.a.name)}"><h3>Alineaciones</h3><p class="lead"><span class="chip ok">Alineación oficial</span></p>
       <div class="fbar"><span><i class="dot h"></i> ${esc(m.h.name)}</span><span class="f">${esc(lu.home?.formation || '')}</span></div>${pitchHtml(lu.home, lu.away)}
