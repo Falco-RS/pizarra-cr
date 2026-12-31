@@ -9014,5 +9014,293 @@
     }
    ]
   }
+ },
+ "1418940313": {
+  "home": {
+   "aprox": true,
+   "formation": "4-4-2",
+   "fuente": "redes de Cartaginés",
+   "list": [
+    {
+     "c": true,
+     "n": 1,
+     "name": "K. Briceño"
+    },
+    {
+     "n": 2,
+     "name": "R. Cordero"
+    },
+    {
+     "n": 7,
+     "name": "M. Morán"
+    },
+    {
+     "n": 9,
+     "name": "J. González"
+    },
+    {
+     "n": 12,
+     "name": "J. Quirós"
+    },
+    {
+     "n": 13,
+     "name": "J. Gaete"
+    },
+    {
+     "n": 15,
+     "name": "L. Flores"
+    },
+    {
+     "n": 18,
+     "name": "C. Barahona"
+    },
+    {
+     "n": 20,
+     "name": "D. Mesén"
+    },
+    {
+     "n": 22,
+     "name": "A. Hernández"
+    },
+    {
+     "n": 30,
+     "name": "A. Mora"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "c": true,
+      "n": 1,
+      "name": "K. Briceño"
+     }
+    ],
+    [
+     {
+      "n": 18,
+      "name": "C. Barahona"
+     },
+     {
+      "n": 20,
+      "name": "D. Mesén"
+     },
+     {
+      "n": 2,
+      "name": "R. Cordero"
+     },
+     {
+      "n": 12,
+      "name": "J. Quirós"
+     }
+    ],
+    [
+     {
+      "n": 7,
+      "name": "M. Morán"
+     },
+     {
+      "n": 30,
+      "name": "A. Mora"
+     },
+     {
+      "n": 15,
+      "name": "L. Flores"
+     },
+     {
+      "n": 13,
+      "name": "J. Gaete"
+     }
+    ],
+    [
+     {
+      "n": 22,
+      "name": "A. Hernández"
+     },
+     {
+      "n": 9,
+      "name": "J. González"
+     }
+    ]
+   ],
+   "subs": [
+    {
+     "n": 34,
+     "name": "D. Hidalgo"
+    },
+    {
+     "n": 21,
+     "name": "J. Cortés"
+    },
+    {
+     "n": 19,
+     "name": "D. González"
+    },
+    {
+     "n": 17,
+     "name": "Y. López"
+    },
+    {
+     "n": 27,
+     "name": "J. Mora"
+    },
+    {
+     "n": 26,
+     "name": "B. Alfaro"
+    },
+    {
+     "n": 31,
+     "name": "M. Morera"
+    },
+    {
+     "n": 8,
+     "name": "D. López"
+    },
+    {
+     "n": 16,
+     "name": "G. Castro"
+    },
+    {
+     "n": 39,
+     "name": "M. Villalobos"
+    }
+   ]
+  },
+  "away": {
+   "aprox": true,
+   "formation": "4-3-3",
+   "fuente": "redes de Saprissa",
+   "list": [
+    {
+     "n": 40,
+     "name": "A. Madriz"
+    },
+    {
+     "n": 27,
+     "name": "S. Taylor"
+    },
+    {
+     "n": 5,
+     "name": "J. Mora"
+    },
+    {
+     "n": 21,
+     "name": "F. Escobar"
+    },
+    {
+     "n": 15,
+     "name": "D. Sequeira"
+    },
+    {
+     "n": 25,
+     "name": "S. Acuña"
+    },
+    {
+     "n": 23,
+     "name": "L. Paradela"
+    },
+    {
+     "n": 20,
+     "name": "M. Torres"
+    },
+    {
+     "n": 28,
+     "name": "G. Torres"
+    },
+    {
+     "n": 26,
+     "name": "A. Soto"
+    },
+    {
+     "n": 7,
+     "name": "N. Williams"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "n": 40,
+      "name": "A. Madriz"
+     }
+    ],
+    [
+     {
+      "n": 27,
+      "name": "S. Taylor"
+     },
+     {
+      "n": 15,
+      "name": "D. Sequeira"
+     },
+     {
+      "n": 21,
+      "name": "F. Escobar"
+     },
+     {
+      "n": 5,
+      "name": "J. Mora"
+     }
+    ],
+    [
+     {
+      "n": 26,
+      "name": "A. Soto"
+     },
+     {
+      "n": 25,
+      "name": "S. Acuña"
+     },
+     {
+      "n": 20,
+      "name": "M. Torres"
+     }
+    ],
+    [
+     {
+      "n": 23,
+      "name": "L. Paradela"
+     },
+     {
+      "n": 7,
+      "name": "N. Williams"
+     },
+     {
+      "n": 28,
+      "name": "G. Torres"
+     }
+    ]
+   ],
+   "subs": [
+    {
+     "name": "I. Alfaro"
+    },
+    {
+     "name": "J. Azofeifa"
+    },
+    {
+     "name": "K. Waston"
+    },
+    {
+     "name": "P. Arboine"
+    },
+    {
+     "name": "D. Guzmán"
+    },
+    {
+     "name": "A. Barahona"
+    },
+    {
+     "name": "A. González"
+    },
+    {
+     "name": "O. Sinclair"
+    },
+    {
+     "name": "K. Arboine"
+    },
+    {
+     "name": "A. Rodríguez"
+    }
+   ]
+  }
  }
 }
