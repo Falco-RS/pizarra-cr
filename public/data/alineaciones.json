@@ -9167,7 +9167,7 @@
   },
   "away": {
    "aprox": true,
-   "formation": "4-3-3",
+   "formation": "4-2-3-1",
    "fuente": "redes de Saprissa",
    "list": [
     {
@@ -9242,30 +9242,32 @@
     ],
     [
      {
-      "n": 26,
-      "name": "A. Soto"
+      "n": 20,
+      "name": "M. Torres"
      },
      {
       "n": 25,
       "name": "S. Acuña"
-     },
-     {
-      "n": 20,
-      "name": "M. Torres"
      }
     ],
     [
      {
+      "n": 28,
+      "name": "G. Torres"
+     },
+     {
+      "n": 26,
+      "name": "A. Soto"
+     },
+     {
       "n": 23,
       "name": "L. Paradela"
-     },
+     }
+    ],
+    [
      {
       "n": 7,
       "name": "N. Williams"
-     },
-     {
-      "n": 28,
-      "name": "G. Torres"
      }
     ]
    ],

@@ -275,10 +275,12 @@ function kitVars(hName, aName) {
 const pkey = n => { const w = String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\./g, '').split(/\s+/).filter(Boolean); return w.length ? w[0][0] + ' ' + w[w.length - 1] : ''; };
 function pitchHtml(home, away, susp = {}) {
   const isS = (side, n) => (susp[side] || []).some(x => pkey(x) === pkey(n));
-  const place = (side, rows, top) => rows.map((row, i) => {
+  const place = (side, rows, top) => { const cnt = {}; rows.flat().forEach(p => { const k = surname(p.name); cnt[k] = (cnt[k] || 0) + 1; });
+    const nm = p => cnt[surname(p.name)] > 1 ? `${String(p.name).split(' ')[0]} ${surname(p.name)}` : surname(p.name);
+    return rows.map((row, i) => {
     const t = rows.length === 1 ? 0.5 : i / (rows.length - 1), y = top ? 7 + t * 36 : 93 - t * 36;
-    return row.map((p, j) => `<div class="pl ${side}${isS(side, p.name) ? ' susp' : ''}" style="left:${(j + 1) / (row.length + 1) * 100}%;top:${y}%;width:${row.length >= 5 ? 18 : 22}%"${isS(side, p.name) ? ' title="Suspendido para este partido"' : ''}><b>${esc(p.n ?? '')}</b><span>${esc(surname(p.name))}</span></div>`).join('');
-  }).join('');
+    return row.map((p, j) => `<div class="pl ${side}${isS(side, p.name) ? ' susp' : ''}" style="left:${(top ? j + 1 : row.length - j) / (row.length + 1) * 100}%;top:${y}%;width:${row.length >= 5 ? 18 : 22}%"${isS(side, p.name) ? ' title="Suspendido para este partido"' : ''}><b>${esc(p.n ?? '')}</b><span>${esc(nm(p))}</span></div>`).join('');
+  }).join(''); };
   return `<div class="pitch" role="img" aria-label="Alineaciones en la cancha">
     <div class="ln out"></div><div class="ln mid"></div><div class="ln circle"></div><div class="ln box1"></div><div class="ln box2"></div>
     ${home?.rows ? place('h', home.rows, true) : `<p class="pempty top">${home?.list ? 'XI inicial confirmado abajo' : 'Sin alineación disponible'}</p>`}
